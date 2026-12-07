@@ -39,8 +39,8 @@ const CONFIG = {
   },
   scalebar: true,
   textLabels: [
-    { text: 'Gulf of Thailand', at: [9.6, 102.2],  minZoom: 6, size: 11, spacing: 0.1 },
-    { text: 'East Sea',         at: [10.2, 108.5], minZoom: 5, size: 15, spacing: 0.25 }
+    { text: 'Vịnh Thái Lan', at: [9.6, 102.2],  minZoom: 6, size: 11, spacing: 0.1 },
+    { text: 'Biển Đông',         at: [10.2, 108.5], minZoom: 5, size: 15, spacing: 0.25 }
   ],
   countryLabels: { minZoom: 4, maxZoom: 9, exclude: ['Vietnam'], size: 11, rename: {} },
 

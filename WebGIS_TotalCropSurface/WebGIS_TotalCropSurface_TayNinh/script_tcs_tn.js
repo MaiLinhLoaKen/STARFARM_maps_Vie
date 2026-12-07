@@ -40,9 +40,9 @@ const CONFIG = {
 
   scalebar: true,                               
   textLabels: [                                  // your own map text. at: [lat, lng]. minZoom: hide when zoomed out further than this
-    { text: 'Gulf of Thailand', at: [9.6, 102.2],  minZoom: 6, size: 11, spacing: 0.1 },
-    { text: 'Gulf of Tonkin',   at: [20.0, 107.6], minZoom: 6, size: 11, spacing: 0.1 },
-    { text: 'East Sea',         at: [13.5, 113.5], minZoom: 5, size: 15, spacing: 0.25 },                
+    { text: 'Vịnh Thái Lan', at: [9.6, 102.2],  minZoom: 6, size: 11, spacing: 0.1 },
+    { text: 'Vịnh Bắc Bộ',   at: [20.0, 107.6], minZoom: 6, size: 11, spacing: 0.1 },
+    { text: 'Biển Đông',         at: [13.5, 113.5], minZoom: 5, size: 15, spacing: 0.25 },                
     { text: 'Hoàng Sa',         at: [16.5, 112.0], minZoom: 5, size: 11, italic: false, color: '#444' },   
     { text: 'Trường Sa',        at: [9.8, 114.2],  minZoom: 5, size: 11, italic: false, color: '#444' }   
   ],
