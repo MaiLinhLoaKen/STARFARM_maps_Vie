@@ -168,7 +168,7 @@ h2 {
 }
 .card h1 {
   font-family: "Lora", "Rockwell", "Roboto Slab", Georgia, serif;
-  font-size: clamp(36px, 6.5vw, 72px);
+  font-size: clamp(30px, 6.5vw, 65px);
   margin: 0 0 16px;
 }
 .card p {
