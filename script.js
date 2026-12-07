@@ -362,7 +362,7 @@ function show(name) {
   ci = ks.indexOf(name);
   $("#cnt").textContent = ci + 1 + " / " + ks.length;
   $("#head").textContent = p.h;
-  $("#ct").textContent = p.stack ? "Share of total crop surface" : name;
+  $("#ct").textContent = p.stack ? "Cơ cấu diện tích trồng lúa" : name;
   $("#txt").textContent = p.t;
   $("#pmap").parentElement.dataset.label = IMG.province[p.m]
     ? "Map: selected province highlighted"
@@ -372,7 +372,7 @@ function show(name) {
   onProv(p.m);
   $("#svg").setAttribute("aria-label", p.stack ? "Share of total crop surface by province, 2018 to 2024" : "Crop surface 2018 to 2024");
   if (p.stack)
-    stack100($("#svg"), yrs, STACK, { B: 62, unit: "share of total" });
+    stack100($("#svg"), yrs, STACK, { B: 62, unit: "% diện tích trồng lúa" });
   else
   line($("#svg"), yrs, p.v, {
     min: 0,
