@@ -172,7 +172,7 @@ h2 {
   margin: 0 0 16px;
 }
 .card p {
-  font-size: clamp(18px, 2.6vw, 30px);
+  font-size: clamp(16px, 2.6vw, 27px);
   margin: 0;
 }
 .card small {
