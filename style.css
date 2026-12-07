@@ -56,10 +56,10 @@ html {
   --phink: #8fa6ad;
 }
 @font-face {
-  font-family: "Bogue Slab";
+  font-family: "lora";
   src:
-    url("assets/fonts/BogueSlab.woff2") format("woff2"),
-    url("assets/fonts/BogueSlab.woff") format("woff");
+    url("assets/fonts/Lora.woff2") format("woff2"),
+    url("assets/fonts/Lora.woff") format("woff");
   font-display: swap;
 }
 * {
@@ -167,7 +167,7 @@ h2 {
   text-shadow: 0 2px 14px #0007;
 }
 .card h1 {
-  font-family: "Bogue Slab", "Rockwell", "Roboto Slab", Georgia, serif;
+  font-family: "Lora", "Rockwell", "Roboto Slab", Georgia, serif;
   font-size: clamp(36px, 6.5vw, 72px);
   margin: 0 0 16px;
 }
