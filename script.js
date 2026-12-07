@@ -311,7 +311,7 @@ const STACK = [
   { name: "Vĩnh Long", color: "#bfda6e", v: [3260.8, 3283.6, 2940.5, 2907.1, 2357.3, 2097.8, 2215.3] },
 ];
 const P = {
-  "All provinces": {
+  "Cả vùng": {
     stack: true,
     h: "Tính đến năm 2023, tổng diện tích đất canh tác của sáu tỉnh đã giảm khoảng 18%.",
     t: "Tổng diện tích đất canh tác của sáu tỉnh giảm từ khoảng 36,100 km² năm 2018 xuống còn 29,600 km² năm 2023, sau đó phục hồi lên 32,300 km² năm 2024, vẫn thấp hơn điểm khởi đầu khoảng 10%. Biểu đồ thể hiện tỷ lệ từng tỉnh trong tổng thể: An Giang tăng từ 35% lên 38%, trong khi Vĩnh Long (9% xuống 7%) và Đồng Tháp (18% xuống 16%) thấy tỷ lệ giảm.",
