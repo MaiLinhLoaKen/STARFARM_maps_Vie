@@ -756,7 +756,7 @@ onYear(stepEls[Math.max(curStep, 0)].dataset.y);
   const box = sel === "#sw" ? $(sel) : $(sel).parentElement,
     shield = document.createElement("div");
   shield.className = "map-shield";
-  shield.innerHTML = "<span>Click to interact</span>";
+  shield.innerHTML = "<span>Nhấn để tương tác</span>";
   box.append(shield);
   shield.addEventListener("click", () => shield.classList.add("off"));
   box.addEventListener("mouseleave", () => shield.classList.remove("off"));

@@ -1335,7 +1335,7 @@ footer .fund {
 .map-view:fullscreen .fig,
 .map-view.is-full .fig { height: 100%; aspect-ratio: auto !important; }   /* the methane swipe maps */
 .map-view:fullscreen .map-shield,
-.map-view.is-full .map-shield { display: none; }                         /* no "Click to interact" cover while expanded */
+.map-view.is-full .map-shield { display: none; }                         /* no "Nhấn để tương tác" cover while expanded */
 
 /* ============================================================
    SALT WATER INTRUSION: COMMUNES AFFECTED (PROGRESS BARS)

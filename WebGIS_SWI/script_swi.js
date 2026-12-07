@@ -93,7 +93,7 @@ const CONFIG = {
     {
       name: 'Country boundaries',
       url: '/STARFARM_maps_Vie/WebGIS_SWI_Data/VietNam_BienGioiQG_Simplified.json',
-      group: 'Legend',                            // same group = one legend box
+      group: 'Chú giải',                            // same group = one legend box
       legend: false,                              // no legend box for this layer
       legendScale: 1,                             // legend symbol size (1 = same as map, 0.8 = smaller)
       style: [                                    // I-beam + dot, pattern repeats every 18 px. Size stays the same at every zoom level.
@@ -107,7 +107,7 @@ const CONFIG = {
     {
       name: 'Province boundaries',
       url: '/STARFARM_maps_Vie/WebGIS_SWI_Data/VietNam_TinhThanhLine_Bound_Simplified.json',
-      group: 'Legend',
+      group: 'Chú giải',
       legend: false,                                 // no legend box for this layer
       minZoom: 7,                                 // hide when zoomed out further than this
       style: [
@@ -118,7 +118,7 @@ const CONFIG = {
     {
       name: 'Roads',
       url: '/STARFARM_maps_Vie/WebGIS_Methane_Data/DuongBo.geojson',
-      group: 'Legend',
+      group: 'Chú giải',
       legend: false,                                 // no legend box for this layer
       minZoom: 10,                                 // hide when zoomed out further than this
       style: { stroke: '#e31a1d33', weight: 1 }
@@ -126,7 +126,7 @@ const CONFIG = {
     {
       name: 'SWI Pct',
       url: '/STARFARM_maps_Vie/WebGIS_SWI_Data/SWI_Pct_Simplified.json',
-      group: 'Legend',
+      group: 'Chú giải',
       legend: false,                                 // no legend box for this layer
       style: { fill: '#00000000', fillOp: 0.4, stroke: '#00000016', weight: 1 },
       label: 'NAME_2',
@@ -136,21 +136,21 @@ const CONFIG = {
     {
       name: 'Đường đẳng độ mặn 2016',
       url: '/STARFARM_maps_Vie/WebGIS_SWI_Data/ObservedIsoline.geojson',
-      group: 'Legend',
+      group: 'Chú giải',
       minZoom: 10,                                 // hide when zoomed out further than this
       style: { stroke: '#ff7f00', weight: 1.75 }
     },
     {
       name: 'Đường đẳng độ mặn 2040 được dự báo',
       url: '/STARFARM_maps_Vie/WebGIS_SWI_Data/WorstcaseIsoline.geojson',
-      group: 'Legend',
+      group: 'Chú giải',
       minZoom: 10,                                 // hide when zoomed out further than this
       style: { stroke: '#e31a1c', weight: 1.75 }
     },
     {
       name: 'Diện tích bị xâm nhập mặn 2016',
       url: '/STARFARM_maps_Vie/WebGIS_SWI_Data/Intruded2016.geojson',
-      group: 'Legend',
+      group: 'Chú giải',
       style: {
         fill: '#f5ea1a', fillOp: 0.9, stroke: '#f5eb1a', weight: 1,
         pattern: { type: 'stripes', dir: '/', size: 6, width: 2.5, base: 0.15 }
@@ -161,7 +161,7 @@ const CONFIG = {
     {
       name: 'Diện tích bị xâm nhập mặn 2040 được dự báo',
       url: '/STARFARM_maps_Vie/WebGIS_SWI_Data/IntrudedDifference.geojson',
-      group: 'Legend',                        
+      group: 'Chú giải',                        
       style: { 
         fill: '#e31a1ddc', fillOp: 0.4, stroke: '#e31a1c', weight: 1,
         pattern: { type: 'dots', dir: '/', size: 5, width: 2.5, base: 0.15 } 
