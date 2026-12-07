@@ -131,7 +131,7 @@ const CONFIG = {
       group: 'Legend',                         
       style: { fill: '#ffc412', fillOp: 0.4, stroke: '#ffc412', weight: 1 },
       label: 'NAME_2',
-      info: { 'Province': 'Đồng Tháp', 'Area': '5,938 km²', 'Population': '3,397,000' }  
+      info: { 'Tỉnh': 'Đồng Tháp', 'Diện tích': '5,938 km²', 'Dân số': '3,397,000' }  
     },
     /*{
       name: 'Tây Ninh',
@@ -153,7 +153,7 @@ const CONFIG = {
       name: '',
       tiles: '/STARFARM_maps_Vie/WebGIS_Provinces_Data/RiceDistribution/{z}/{x}/{y}.png',
       maxNativeZoom: 14,            // the Maximum zoom you chose in QGIS; closer zoom enlarges the tiles
-      legend: [{ color: '#369121', label: 'Rice distribution in 2018-2024' }],
+      legend: [{ color: '#369121', label: 'Diện tích lúa được canh tác giai đoạn 2018-2024' }],
       style: { opacity: 0.9 }
     },
     {

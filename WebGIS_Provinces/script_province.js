@@ -88,7 +88,7 @@ const CONFIG = {
       style: { opacity: 1 }
     },*/
     {
-      name: 'Country boundaries',
+      name: 'Ranh giới quốc gia',
       url: '/STARFARM_maps_Vie/WebGIS_Provinces_Data/VietNam_BienGioiQG_Simplified.json',
       group: 'Legend',                         // same group = one legend box
       legendScale: 1,                             // legend symbol size (1 = same as map, 0.8 = smaller)
@@ -101,7 +101,7 @@ const CONFIG = {
       ]
     },
     {
-      name: 'Province boundaries',
+      name: 'Địa giới hành chính tỉnh',
       url: '/STARFARM_maps_Vie/WebGIS_Provinces_Data/VietNam_TinhThanhLine_Bound_Simplified.json',
       group: 'Legend',
       minZoom: 7,                                 // hide when zoomed out further than this
@@ -111,7 +111,7 @@ const CONFIG = {
       ]
     },
     {
-      name: 'Roads',
+      name: 'Đường bộ',
       url: '/STARFARM_maps_Vie/WebGIS_Provinces_Data/DuongBo.geojson',
       group: 'Legend',
       minZoom: 10,                                 // hide when zoomed out further than this
@@ -123,7 +123,7 @@ const CONFIG = {
       group: 'Legend',                        
       style: { fill: '#f5eb1a', fillOp: 0.4, stroke: '#f5eb1a', weight: 1 },
       label: 'NAME_2',
-      info: { 'Province': 'An Giang', 'Area': '9,888 km²', 'Population': '3,679,000' }   
+      info: { 'Tỉnh': 'An Giang', 'Diện tích': '9,888 km²', 'Dân số': '3,679,000' }   
     },
     {
       name: 'Cà Mau',
@@ -131,7 +131,7 @@ const CONFIG = {
       group: 'Legend',                        
       style: { fill: '#a9deea', fillOp: 0.4, stroke: '#a9deea', weight: 1 },
       label: 'NAME_2',
-      info: { 'Province': 'Cà Mau', 'Area': '7,942 km²', 'Population': '2,140,000' }  
+      info: { 'Tỉnh': 'Cà Mau', 'Diện tích': '7,942 km²', 'Dân số': '2,140,000' }  
     },
     {
       name: 'Cần Thơ',
@@ -139,7 +139,7 @@ const CONFIG = {
       group: 'Legend',                        
       style: { fill: '#f2e08f', fillOp: 0.4, stroke: '#f2e08f', weight: 1 },
       label: 'NAME_2',
-      info: { 'Province': 'Cần Thơ', 'Area': '6,360 km²', 'Population': '3,207,000' }  
+      info: { 'Thành phố': 'Cần Thơ', 'Diện tích': '6,360 km²', 'Dân số': '3,207,000' }  
     },
     {
       name: 'Đồng Tháp',
@@ -147,7 +147,7 @@ const CONFIG = {
       group: 'Legend',                         
       style: { fill: '#ffc412', fillOp: 0.4, stroke: '#ffc412', weight: 1 },
       label: 'NAME_2',
-      info: { 'Province': 'Đồng Tháp', 'Area': '5,938 km²', 'Population': '3,397,000' }  
+      info: { 'Tỉnh': 'Đồng Tháp', 'Diện tích': '5,938 km²', 'Dân số': '3,397,000' }  
     },
     {
       name: 'Tây Ninh',
@@ -155,7 +155,7 @@ const CONFIG = {
       group: 'Legend',                         
       style: { fill: '#ebaacc', fillOp: 0.4, stroke: '#ebaacc', weight: 1 },
       label: 'NAME_2',
-      info: { 'Province': 'Tây Ninh', 'Area': '8,536 km²', 'Population': '3,254,000' }
+      info: { 'Tỉnh': 'Tây Ninh', 'Diện tích': '8,536 km²', 'Dân số': '3,254,000' }
     },
     {
       name: 'Vĩnh Long',
@@ -163,7 +163,7 @@ const CONFIG = {
       group: 'Legend',                       
       style: { fill: '#bfda6e', fillOp: 0.4, stroke: '#bfda6e', weight: 1 },
       label: 'NAME_2',
-      info: { 'Province': 'Vĩnh Long', 'Area': '6,296 km²', 'Population': '3,367,000' }   
+      info: { 'Tỉnh': 'Vĩnh Long', 'Diện tích': '6,296 km²', 'Dân số': '3,367,000' }   
     },
     /*{
       name: '',

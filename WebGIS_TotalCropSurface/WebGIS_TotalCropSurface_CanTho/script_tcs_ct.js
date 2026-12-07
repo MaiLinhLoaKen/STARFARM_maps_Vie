@@ -123,7 +123,7 @@ const CONFIG = {
       group: 'Legend',                        
       style: { fill: '#fcde5c', fillOp: 0.4, stroke: '#f2e08f', weight: 1 },
       label: 'NAME_2',
-      info: { 'Province': 'Cần Thơ', 'Area': '6,360 km²', 'Population': '3,207,000' }  
+      info: { 'Thành phố': 'Cần Thơ', 'Diện tích': '6,360 km²', 'Dân số': '3,207,000' }  
     },
     /*{
       name: 'Đồng Tháp',
@@ -153,7 +153,7 @@ const CONFIG = {
       name: '',
       tiles: '/STARFARM_maps_Vie/WebGIS_Provinces_Data/RiceDistribution/{z}/{x}/{y}.png',
       maxNativeZoom: 14,            // the Maximum zoom you chose in QGIS; closer zoom enlarges the tiles
-      legend: [{ color: '#369121', label: 'Rice distribution in 2018-2024' }],
+      legend: [{ color: '#369121', label: 'Diện tích lúa được canh tác giai đoạn 2018-2024' }],
       style: { opacity: 0.9 }
     },
     {

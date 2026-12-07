@@ -102,15 +102,15 @@ const CONFIG = {
       style: { fill: '#00000000', fillOp: 0.4, stroke: '#0000001a', weight: 1 },
       // label: 'NAME_3',                                         // uncomment to print commune names on the map
       popup: {                                                    // <<< EDIT: property name in your file : label shown to viewers
-        tenXa: 'Commune',
-        tenTinh: 'Province',
-        ME_ton: 'Methane emission 0% AWD',
-        ME_ton_2: 'Methane emission 100% AWD',
+        tenXa: 'Xã/Phường',
+        tenTinh: 'Tỉnh/Thành phố',
+        ME_ton: 'Phát thải khí metan 0% AWD',
+        ME_ton_2: 'Phát thải khí metan 100% AWD',
       },
       highlight: { fill: '#8ceb99c3', fillOp: 0.45, stroke: '#68be74c3', weight: 2 }   // colour of the selected commune
     },
     {
-      name: 'Methane emission (tonnes CH₄)',
+      name: 'Phát thải khí metan (tấn)',
       tiles: '/STARFARM_maps_Vie/WebGIS_Methane_Data/WebGIS_Methane_Data_Tile1/{z}/{x}/{y}.png',     // <<< your XYZ tiles folder
       maxNativeZoom: 14,                          // the Maximum zoom you chose in QGIS
       legendRamp: { ramp: 'Methane', low: 'Low', high: 'High' },

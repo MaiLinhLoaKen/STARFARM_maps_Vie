@@ -147,13 +147,13 @@ const CONFIG = {
       group: 'Legend',                       
       style: { fill: '#bfda6e', fillOp: 0.4, stroke: '#bfda6e', weight: 1 },
       label: 'NAME_2',
-      info: { 'Province': 'Vĩnh Long', 'Area': '6,296 km²', 'Population': '3,367,000' }   
+      info: { 'Tỉnh': 'Vĩnh Long', 'Diện tích': '6,296 km²', 'Dân số': '3,367,000' }   
     },
     {
       name: '',
       tiles: '/STARFARM_maps_Vie/WebGIS_Provinces_Data/RiceDistribution/{z}/{x}/{y}.png',
       maxNativeZoom: 14,            // the Maximum zoom you chose in QGIS; closer zoom enlarges the tiles
-      legend: [{ color: '#369121', label: 'Rice distribution in 2018-2024' }],
+      legend: [{ color: '#369121', label: 'Diện tích lúa được canh tác giai đoạn 2018-2024' }],
       style: { opacity: 0.9 }
     },
     {

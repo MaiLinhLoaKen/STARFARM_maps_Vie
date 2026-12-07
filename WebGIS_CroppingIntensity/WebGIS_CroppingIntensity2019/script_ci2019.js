@@ -102,14 +102,14 @@ const CONFIG = {
       style: { fill: '#00000000', fillOp: 0.4, stroke: '#00000011', weight: 1 },
       // label: 'NAME_3',                                         // uncomment to print commune names on the map
       popup: {                                                    // <<< EDIT: property name in your file : label shown to viewers
-        tenXa: 'Commune',
-        tenTinh: 'Province',
-        MEAN: 'Cropping Intensity (2019)',
+        tenXa: 'Xã/Phường',
+        tenTinh: 'Tỉnh/Thành phố',
+        MEAN: 'Cường độ canh tác (2019)',
       },
       highlight: { fill: '#ffd500c3', fillOp: 0.45, stroke: '#e3be05c4', weight: 2 }   // colour of the selected commune
     },
     {
-      name: 'Cropping Intensity per Commune',
+      name: 'Cường độ canh tác (2019)',                                           // <<< EDIT: your XYZ tiles folder
       tiles: '/STARFARM_maps_Vie/WebGIS_CroppingIntensity_Data/WebGIS_CroppingIntensity_Tile2019/{z}/{x}/{y}.png',     // <<< your XYZ tiles folder
       maxNativeZoom: 14,                          // the Maximum zoom you chose in QGIS
       legendRamp: { ramp: 'CI', low: 'Low', high: 'High' },

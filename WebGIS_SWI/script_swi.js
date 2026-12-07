@@ -134,21 +134,21 @@ const CONFIG = {
       highlight: { fill: '#8ceb99c3', fillOp: 0.45, stroke: '#68be74c3', weight: 2 }   // colours of the selected commune
     },
     {
-      name: '2016 Observed Isoline',
+      name: 'Đường đẳng độ mặn 2016',
       url: '/STARFARM_maps_Vie/WebGIS_SWI_Data/ObservedIsoline.geojson',
       group: 'Legend',
       minZoom: 10,                                 // hide when zoomed out further than this
       style: { stroke: '#ff7f00', weight: 1.75 }
     },
     {
-      name: '2040 Predicted Worst case Isoline',
+      name: 'Đường đẳng độ mặn 2040 được dự báo',
       url: '/STARFARM_maps_Vie/WebGIS_SWI_Data/WorstcaseIsoline.geojson',
       group: 'Legend',
       minZoom: 10,                                 // hide when zoomed out further than this
       style: { stroke: '#e31a1c', weight: 1.75 }
     },
     {
-      name: '2016 Observed SWI',
+      name: 'Diện tích bị xâm nhập mặn 2016',
       url: '/STARFARM_maps_Vie/WebGIS_SWI_Data/Intruded2016.geojson',
       group: 'Legend',
       style: {
@@ -159,7 +159,7 @@ const CONFIG = {
       info: { 'Saltwater Intrusion': '2016', 'Area': 'XXX km²' }
     },
     {
-      name: '2040 Predicted Worst case SWI',
+      name: 'Diện tích bị xâm nhập mặn 2040 được dự báo',
       url: '/STARFARM_maps_Vie/WebGIS_SWI_Data/IntrudedDifference.geojson',
       group: 'Legend',                        
       style: { 
@@ -173,14 +173,14 @@ const CONFIG = {
       name: '',
       tiles: '/STARFARM_maps_Vie/WebGIS_SWI_Data/Rice_lost_predict_Tile/{z}/{x}/{y}.png',
       maxNativeZoom: 14,            // the Maximum zoom you chose in QGIS; closer zoom enlarges the tiles
-      legend: [{ color: '#f37b4c', label: 'Rice lost prediction in 2040' }],
+      legend: [{ color: '#f37b4c', label: 'Diện tích lúa bị ảnh hưởng dự báo năm 2040' }],
       style: { opacity: 0.9 }
     },
     {
       name: '',
       tiles: '/STARFARM_maps_Vie/WebGIS_SWI_Data/Rice_2016_Tile/{z}/{x}/{y}.png',
       maxNativeZoom: 14,            // the Maximum zoom you chose in QGIS; closer zoom enlarges the tiles
-      legend: [{ color: '#c0d57b', label: 'Rice cultivated area in 2016' }],
+      legend: [{ color: '#c0d57b', label: 'Diện tích lúa được canh tác vào năm 2016' }],
       style: { opacity: 0.9 }
     },
     

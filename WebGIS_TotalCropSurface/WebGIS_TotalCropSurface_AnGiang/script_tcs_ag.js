@@ -107,7 +107,7 @@ const CONFIG = {
       group: 'Legend',                        
       style: { fill: '#f5eb1a', fillOp: 0.4, stroke: '#f5eb1a', weight: 1 },
       label: 'NAME_2',
-      info: { 'Province': 'An Giang', 'Area': '9,888 km²', 'Population': '3,679,000' }   
+      info: { 'Tỉnh': 'An Giang', 'Diện tích': '9,888 km²', 'Dân số': '3,679,000' }   
     },
     /*{
       name: 'Cà Mau',
@@ -153,7 +153,7 @@ const CONFIG = {
       name: '',
       tiles: '/STARFARM_maps_Vie/WebGIS_Provinces_Data/RiceDistribution/{z}/{x}/{y}.png',
       maxNativeZoom: 14,            // the Maximum zoom you chose in QGIS; closer zoom enlarges the tiles
-      legend: [{ color: '#369121', label: 'Rice distribution in 2018-2024' }],
+      legend: [{ color: '#369121', label: 'Diện tích lúa được canh tác giai đoạn 2018-2024' }],
       style: { opacity: 0.9 }
     },
     {

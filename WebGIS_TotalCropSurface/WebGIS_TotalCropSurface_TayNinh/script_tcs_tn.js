@@ -139,7 +139,7 @@ const CONFIG = {
       group: 'Legend',                         
       style: { fill: '#ebaacc', fillOp: 0.4, stroke: '#ebaacc', weight: 1 },
       label: 'NAME_2',
-      info: { 'Province': 'Tây Ninh', 'Area': '8,536 km²', 'Population': '3,254,000' }
+      info: { 'Tỉnh': 'Tây Ninh', 'Diện tích': '8,536 km²', 'Dân số': '3,254,000' }
     },
     /*{
       name: 'Vĩnh Long',
@@ -153,7 +153,7 @@ const CONFIG = {
       name: '',
       tiles: '/STARFARM_maps_Vie/WebGIS_Provinces_Data/RiceDistribution/{z}/{x}/{y}.png',
       maxNativeZoom: 14,            // the Maximum zoom you chose in QGIS; closer zoom enlarges the tiles
-      legend: [{ color: '#369121', label: 'Rice distribution in 2018-2024' }],
+      legend: [{ color: '#369121', label: 'Diện tích lúa được canh tác giai đoạn 2018-2024' }],
       style: { opacity: 0.9 }
     },
     {
