@@ -63,7 +63,7 @@ const CONFIG = {
 
     {
       name: 'Country boundaries',                                 // <<< EDIT: your file
-      url: '/STARFARM_maps_Eng/WebGIS_Methane_Data/VietNam_BienGioiQG_Simplified.json',
+      url: '/STARFARM_maps_Vie/WebGIS_Methane_Data/VietNam_BienGioiQG_Simplified.json',
       group: 'Legend',
       legend: false,                                 // no legend box for this layer
       legendScale: 1,
@@ -77,7 +77,7 @@ const CONFIG = {
     },
     {
       name: 'Province boundaries',                                // <<< EDIT: your file
-      url: '/STARFARM_maps_Eng/WebGIS_Methane_Data/VietNam_TinhThanhLine_Bound_Simplified.json',
+      url: '/STARFARM_maps_Vie/WebGIS_Methane_Data/VietNam_TinhThanhLine_Bound_Simplified.json',
       group: 'Legend',
       legend: false,                                 // no legend box for this layer
       minZoom: 7,
@@ -88,7 +88,7 @@ const CONFIG = {
     },
     {
       name: 'Roads',
-      url: '/STARFARM_maps_Eng/WebGIS_Methane_Data/DuongBo.geojson',
+      url: '/STARFARM_maps_Vie/WebGIS_Methane_Data/DuongBo.geojson',
       group: 'Legend',
       legend: false,                                 // no legend box for this layer
       minZoom: 10,                                 // hide when zoomed out further than this
@@ -96,7 +96,7 @@ const CONFIG = {
     },
     {
       name: '',                                           // <<< EDIT: your commune polygons (clickable)
-      url: '/STARFARM_maps_Eng/WebGIS_Methane_Data/ME_OfCommune_All_Simplified.json',
+      url: '/STARFARM_maps_Vie/WebGIS_Methane_Data/ME_OfCommune_All_Simplified.json',
       group: 'Legend',
       legend: false,
       style: { fill: '#00000000', fillOp: 0.4, stroke: '#0000001a', weight: 1 },
@@ -111,7 +111,7 @@ const CONFIG = {
     },
     {
       name: 'Methane emission (tonnes CH₄)',
-      tiles: '/STARFARM_maps_Eng/WebGIS_Methane_Data/WebGIS_Methane_Data_Tile11/{z}/{x}/{y}.png',     // <<< your XYZ tiles folder
+      tiles: '/STARFARM_maps_Vie/WebGIS_Methane_Data/WebGIS_Methane_Data_Tile11/{z}/{x}/{y}.png',     // <<< your XYZ tiles folder
       maxNativeZoom: 14,                          // the Maximum zoom you chose in QGIS
       legendRamp: { ramp: 'Methane', low: 'Low', high: 'High' },
       style: { opacity: 0.9 }

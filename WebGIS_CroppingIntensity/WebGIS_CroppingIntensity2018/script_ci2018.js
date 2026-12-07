@@ -63,7 +63,7 @@ const CONFIG = {
 
     {
       name: 'Country boundaries',                                 // <<< EDIT: your file
-      url: '/STARFARM_maps_Eng/WebGIS_CroppingIntensity_Data/VietNam_BienGioiQG_Simplified.json',
+      url: '/STARFARM_maps_Vie/WebGIS_CroppingIntensity_Data/VietNam_BienGioiQG_Simplified.json',
       group: 'Legend',
       legend: false,                                 // no legend box for this layer
       legendScale: 1,
@@ -77,7 +77,7 @@ const CONFIG = {
     },
     {
       name: 'Province boundaries',                                // <<< EDIT: your file
-      url: '/STARFARM_maps_Eng/WebGIS_CroppingIntensity_Data/VietNam_TinhThanhLine_Bound_Simplified.json',
+      url: '/STARFARM_maps_Vie/WebGIS_CroppingIntensity_Data/VietNam_TinhThanhLine_Bound_Simplified.json',
       group: 'Legend',
       legend: false,                                 // no legend box for this layer
       minZoom: 7,
@@ -88,7 +88,7 @@ const CONFIG = {
     },
     {
       name: 'Roads',
-      url: '/STARFARM_maps_Eng/WebGIS_Methane_Data/DuongBo.geojson',
+      url: '/STARFARM_maps_Vie/WebGIS_Methane_Data/DuongBo.geojson',
       group: 'Legend',
       legend: false,                                 // no legend box for this layer
       minZoom: 10,                                 // hide when zoomed out further than this
@@ -96,7 +96,7 @@ const CONFIG = {
     },
     {
       name: '',                                           // <<< EDIT: your commune polygons (clickable)
-      url: '/STARFARM_maps_Eng/WebGIS_CroppingIntensity_Data/WebGIS_CroppingIntensity2018_Simplified.json',
+      url: '/STARFARM_maps_Vie/WebGIS_CroppingIntensity_Data/WebGIS_CroppingIntensity2018_Simplified.json',
       group: 'Legend',
       legend: false,
       style: { fill: '#00000000', fillOp: 0.4, stroke: '#00000011', weight: 1 },
@@ -110,7 +110,7 @@ const CONFIG = {
     },
     {
       name: 'Cropping Intensity per Commune',
-      tiles: '/STARFARM_maps_Eng/WebGIS_CroppingIntensity_Data/WebGIS_CroppingIntensity_Tile2018/{z}/{x}/{y}.png',     // <<< your XYZ tiles folder
+      tiles: '/STARFARM_maps_Vie/WebGIS_CroppingIntensity_Data/WebGIS_CroppingIntensity_Tile2018/{z}/{x}/{y}.png',     // <<< your XYZ tiles folder
       maxNativeZoom: 14,                          // the Maximum zoom you chose in QGIS
       legendRamp: { ramp: 'CI', low: 'Low', high: 'High' },
       style: { opacity: 0.9 }
