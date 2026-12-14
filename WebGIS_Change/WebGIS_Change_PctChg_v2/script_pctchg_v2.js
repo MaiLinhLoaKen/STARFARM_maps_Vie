@@ -63,7 +63,7 @@ const CONFIG = {
 
     {
       name: 'Country boundaries',                                 // <<< EDIT: your file
-      url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/VietNam_BienGioiQG_Simplified.json',
+      url: '/STARFARM_maps_Vie/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/VietNam_BienGioiQG_Simplified.json',
       group: 'Legend',
       legend: false,                                 // no legend box for this layer
       legendScale: 1,
@@ -77,7 +77,7 @@ const CONFIG = {
     },
     {
       name: 'Province boundaries',                                // <<< EDIT: your file
-      url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/VietNam_TinhThanhLine_Bound_Simplified.json',
+      url: '/STARFARM_maps_Vie/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/VietNam_TinhThanhLine_Bound_Simplified.json',
       group: 'Legend',
       legend: false,                                 // no legend box for this layer
       minZoom: 7,
@@ -88,7 +88,7 @@ const CONFIG = {
     },
     {
       name: 'Roads',
-      url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/DuongBo.geojson',
+      url: '/STARFARM_maps_Vie/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/DuongBo.geojson',
       group: 'Legend',
       legend: false,                                 // no legend box for this layer
       minZoom: 10,                                 // hide when zoomed out further than this
@@ -96,21 +96,21 @@ const CONFIG = {
     },
         {
       name: '2016 Observed Isoline',
-      url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/ObservedIsoline.geojson',
+      url: '/STARFARM_maps_Vie/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/ObservedIsoline.geojson',
       group: 'Legend',
       minZoom: 10,                                 // hide when zoomed out further than this
       style: { stroke: '#ff7f00', weight: 1.75 }
     },
     {
       name: '2040 Predicted Worst case Isoline',
-      url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/WorstcaseIsoline.geojson',
+      url: '/STARFARM_maps_Vie/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/WorstcaseIsoline.geojson',
       group: 'Legend',
       minZoom: 10,                                 // hide when zoomed out further than this
       style: { stroke: '#e31a1c', weight: 1.75 }
     },
     {
       name: '',                                           // <<< EDIT: your commune polygons (clickable)
-      url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/WebGIS_Change_PctChg_Simplified.json',
+      url: '/STARFARM_maps_Vie/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/WebGIS_Change_PctChg_Simplified.json',
       legendTitle: 'Percent Change (%)',
       style: { gradField: 'PCT_CHG', fill: '#e6e6e600', fillOp: 0.85, stroke: '#00000011', weight: 1,
         stops: [[-100,'#d73027'], [-80,'#e54d35'], [-60,'#fa8a55'], [-40,'#fdc27f'], [-20,'#fee2b9'],
@@ -120,7 +120,7 @@ const CONFIG = {
     },
     {
       name: 'Percent Change (%)',                                           // <<< EDIT: your XYZ tiles folder
-      tiles: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/WebGIS_Change_Data_PctChg_Tiles/{z}/{x}/{y}.png',     // <<< your XYZ tiles folder
+      tiles: '/STARFARM_maps_Vie/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/WebGIS_Change_Data_PctChg_Tiles/{z}/{x}/{y}.png',     // <<< your XYZ tiles folder
       maxNativeZoom: 14,                          // the Maximum zoom you chose in QGIS
       legendRamp: { ramp: 'CI', low: 'Low', high: 'High' },
       style: { opacity: 0.9 }

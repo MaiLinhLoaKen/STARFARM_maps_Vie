@@ -28,53 +28,53 @@
    ============================================================ */
 const IMG = {
   /* Page backgrounds and small pictures */
-  cover: "/STARFARM_maps_Eng/StoryMap_Photo/bigpainting.png",
-  nextBg: "/STARFARM_maps_Eng/StoryMap_Photo/sen_flower_pattern.jpg",
-  quoteBg: "/STARFARM_maps_Eng/assets/quote-bg.jpg", // picture behind the farmer quote
-  favicon: "/STARFARM_maps_Eng/StoryMap_Photo/ACROSS_Logo.png", // logo shown on the browser tab
-  qr: "/STARFARM_maps_Eng/StoryMap_Photo/starfarm_maps_qr.png", // QR code in the share box
+  cover: "/STARFARM_maps_Vie/StoryMap_Photo/bigpainting.png",
+  nextBg: "/STARFARM_maps_Vie/StoryMap_Photo/sen_flower_pattern.jpg",
+  quoteBg: "/STARFARM_maps_Vie/assets/quote-bg.jpg", // picture behind the farmer quote
+  favicon: "/STARFARM_maps_Vie/StoryMap_Photo/ACROSS_Logo.png", // logo shown on the browser tab
+  qr: "/STARFARM_maps_Vie/StoryMap_Photo/starfarm_maps_qr.png", // QR code in the share box
 
   /* Illustrations */
-  farmer: "/STARFARM_maps_Eng/StoryMap_Photo/TrongLua6.png", // farmer planting rice
-  farmerHoe: "/STARFARM_maps_Eng/StoryMap_Photo/TrongLua7.png", // farmer hoeing
-  tractor: "/STARFARM_maps_Eng/StoryMap_Photo/xekeo.png",
-  boatLotus: "/STARFARM_maps_Eng/StoryMap_Photo/LotusHarvest.png", // lotus harvest
-  boatFishing: "/STARFARM_maps_Eng/StoryMap_Photo/Fishing.png",
+  farmer: "/STARFARM_maps_Vie/StoryMap_Photo/TrongLua6.png", // farmer planting rice
+  farmerHoe: "/STARFARM_maps_Vie/StoryMap_Photo/TrongLua7.png", // farmer hoeing
+  tractor: "/STARFARM_maps_Vie/StoryMap_Photo/xekeo.png",
+  boatLotus: "/STARFARM_maps_Vie/StoryMap_Photo/LotusHarvest.png", // lotus harvest
+  boatFishing: "/STARFARM_maps_Vie/StoryMap_Photo/Fishing.png",
 
   /* Logos */
-  logos: "/STARFARM_maps_Eng/StoryMap_Photo/logos_row (1).png", // partner logos under the first illustration
-  footerLogos: "/STARFARM_maps_Eng/StoryMap_Photo/logos_row (1).png", // logos in the About us column
+  logos: "/STARFARM_maps_Vie/StoryMap_Photo/logos_row (1).png", // partner logos under the first illustration
+  footerLogos: "/STARFARM_maps_Vie/StoryMap_Photo/logos_row (1).png", // logos in the About us column
 
   /* Maps (web pages shown in iframes) */
-  overview: "/STARFARM_maps_Eng/WebGIS_Provinces/index_province.html", // Vietnam Mekong Delta
-  salinity: "/STARFARM_maps_Eng/WebGIS_SWI/index_swi.html", // Saltwater Intrusion
-  methaneCf: "/STARFARM_maps_Eng/WebGIS_Methane/WebGIS_Methane_Scen1/index_me1.html", // 100% continuous flooding (left)
-  methaneAwd: "/STARFARM_maps_Eng/WebGIS_Methane/WebGIS_Methane_Scen11/index_me11.html", // 100% AWD (right)
+  overview: "/STARFARM_maps_Vie/WebGIS_Provinces/index_province.html", // Vietnam Mekong Delta
+  salinity: "/STARFARM_maps_Vie/WebGIS_SWI/index_swi.html", // Saltwater Intrusion
+  methaneCf: "/STARFARM_maps_Vie/WebGIS_Methane/WebGIS_Methane_Scen1/index_me1.html", // 100% continuous flooding (left)
+  methaneAwd: "/STARFARM_maps_Vie/WebGIS_Methane/WebGIS_Methane_Scen11/index_me11.html", // 100% AWD (right)
 
   /* Changes in Cultivation Practices maps */
-  pctchg: "/STARFARM_maps_Eng/WebGIS_Change/WebGIS_Change_PctChg_v2/index_pctchg_v2.html",
-  plantareachg: "/STARFARM_maps_Eng/WebGIS_Change/WebGIS_Change_PlantAreaChg_v2/index_pac_v2.html",
+  pctchg: "/STARFARM_maps_Vie/WebGIS_Change/WebGIS_Change_PctChg_v2/index_pctchg_v2.html",
+  plantareachg: "/STARFARM_maps_Vie/WebGIS_Change/WebGIS_Change_PlantAreaChg_v2/index_pac_v2.html",
 
   /* Total Crop Surface maps, one per province */
   province: {
-    all: "/STARFARM_maps_Eng/StoryMap_Photo/Lua_pattern copy.jpg", // "All provinces" slide (first slide): paste the map link between the quotes
-    angiang: "/STARFARM_maps_Eng/WebGIS_TotalCropSurface/WebGIS_TotalCropSurface_AnGiang/index_tcs_ag.html",
-    camau: "/STARFARM_maps_Eng/WebGIS_TotalCropSurface/WebGIS_TotalCropSurface_CaMau/index_tcs_cm.html",
-    cantho: "/STARFARM_maps_Eng/WebGIS_TotalCropSurface/WebGIS_TotalCropSurface_CanTho/index_tcs_ct.html",
-    dongthap: "/STARFARM_maps_Eng/WebGIS_TotalCropSurface/WebGIS_TotalCropSurface_DongThap/index_tcs_dt.html",
-    tayninh: "/STARFARM_maps_Eng/WebGIS_TotalCropSurface/WebGIS_TotalCropSurface_TayNinh/index_tcs_tn.html",
-    vinhlong: "/STARFARM_maps_Eng/WebGIS_TotalCropSurface/WebGIS_TotalCropSurface_VinhLong/index_tcs_vl.html",
+    all: "/STARFARM_maps_Vie/StoryMap_Photo/Lua_pattern copy.jpg", // "All provinces" slide (first slide): paste the map link between the quotes
+    angiang: "/STARFARM_maps_Vie/WebGIS_TotalCropSurface/WebGIS_TotalCropSurface_AnGiang/index_tcs_ag.html",
+    camau: "/STARFARM_maps_Vie/WebGIS_TotalCropSurface/WebGIS_TotalCropSurface_CaMau/index_tcs_cm.html",
+    cantho: "/STARFARM_maps_Vie/WebGIS_TotalCropSurface/WebGIS_TotalCropSurface_CanTho/index_tcs_ct.html",
+    dongthap: "/STARFARM_maps_Vie/WebGIS_TotalCropSurface/WebGIS_TotalCropSurface_DongThap/index_tcs_dt.html",
+    tayninh: "/STARFARM_maps_Vie/WebGIS_TotalCropSurface/WebGIS_TotalCropSurface_TayNinh/index_tcs_tn.html",
+    vinhlong: "/STARFARM_maps_Vie/WebGIS_TotalCropSurface/WebGIS_TotalCropSurface_VinhLong/index_tcs_vl.html",
   },
 
   /* Cropping Intensity maps, one per year */
   intensity: {
-    2018: "/STARFARM_maps_Eng/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2018/index_ci2018.html",
-    2019: "/STARFARM_maps_Eng/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2019/index_ci2019.html",
-    2020: "/STARFARM_maps_Eng/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2020/index_ci2020.html",
-    2021: "/STARFARM_maps_Eng/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2021/index_ci2021.html",
-    2022: "/STARFARM_maps_Eng/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2022/index_ci2022.html",
-    2023: "/STARFARM_maps_Eng/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2023/index_ci2023.html",
-    2024: "/STARFARM_maps_Eng/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2024/index_ci2024.html",
+    2018: "/STARFARM_maps_Vie/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2018/index_ci2018.html",
+    2019: "/STARFARM_maps_Vie/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2019/index_ci2019.html",
+    2020: "/STARFARM_maps_Vie/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2020/index_ci2020.html",
+    2021: "/STARFARM_maps_Vie/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2021/index_ci2021.html",
+    2022: "/STARFARM_maps_Vie/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2022/index_ci2022.html",
+    2023: "/STARFARM_maps_Vie/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2023/index_ci2023.html",
+    2024: "/STARFARM_maps_Vie/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2024/index_ci2024.html",
   },
 };
 
