@@ -1,66 +1,105 @@
-/* ===== EDIT YOUR PICTURES HERE =====
-   Replace any path below with your own picture: a file in the assets folder (or a full web address).
-   Keep the quotes and the commas. Save the file and refresh the page. */
 /* ============================================================
-   1. PICTURES AND MAP ADDRESSES (edit these)
+   A DELTA UNDER PRESSURE: story page script
+
+   CONTENTS
+    1. Pictures, map addresses and settings   (edit these)
+    2. GeoServer maps                         (optional, edit these)
+    3. Helpers and picture loading
+    4. Chart drawing (line chart, stacked area chart)
+    5. Total Crop Surface: data, tabs, previous / next
+    6. Cropping Intensity: steps that scroll with the map
+    7. Methane: charts and swipe compare
+    8. Navigation bar: highlight and sizing
+    9. Keep the crop panel the same height
+   10. Enlarge a chart (lightbox)
+   11. Illustration frames
+   12. GeoServer map layers
+   13. Click-to-interact cover for maps
+   14. Expand / retract buttons for maps
+   15. Share button
+   16. Changes in Cultivation Practices: view buttons
+   ============================================================ */
+
+/* ============================================================
+   1. PICTURES, MAP ADDRESSES AND SETTINGS (edit these)
+   Replace any path with your own picture or map: a file in the assets folder
+   (or a full web address). Keep the quotes and the commas. Save the file and
+   refresh the page.
    ============================================================ */
 const IMG = {
-  cover: "/STARFARM_maps_Vie/StoryMap_Photo/bigpainting.png",
-  nextBg: "/STARFARM_maps_Vie/StoryMap_Photo/sen_flower_pattern.jpg",
-  qr: "/STARFARM_maps_Eng/StoryMap_Photo/starfarm_maps_qr.png",   // QR code in the share box
-  farmer: "/STARFARM_maps_Vie/StoryMap_Photo/TrongLua6.png", // Farmer picture
-  logos: "/STARFARM_maps_Vie/StoryMap_Photo/logos_row (1).png", // Logos picture
-  overview: "/STARFARM_maps_Vie/WebGIS_Provinces/index_province.html", // Vietnam Mekong Delta map
+  /* Page backgrounds and small pictures */
+  cover: "/STARFARM_maps_Eng/StoryMap_Photo/bigpainting.png",
+  nextBg: "/STARFARM_maps_Eng/StoryMap_Photo/sen_flower_pattern.jpg",
+  quoteBg: "/STARFARM_maps_Eng/assets/quote-bg.jpg", // picture behind the farmer quote
+  favicon: "/STARFARM_maps_Eng/StoryMap_Photo/ACROSS_Logo.png", // logo shown on the browser tab
+  qr: "/STARFARM_maps_Eng/StoryMap_Photo/starfarm_maps_qr.png", // QR code in the share box
+
+  /* Illustrations */
+  farmer: "/STARFARM_maps_Eng/StoryMap_Photo/TrongLua6.png", // farmer planting rice
+  farmerHoe: "/STARFARM_maps_Eng/StoryMap_Photo/TrongLua7.png", // farmer hoeing
+  tractor: "/STARFARM_maps_Eng/StoryMap_Photo/xekeo.png",
+  boatLotus: "/STARFARM_maps_Eng/StoryMap_Photo/LotusHarvest.png", // lotus harvest
+  boatFishing: "/STARFARM_maps_Eng/StoryMap_Photo/Fishing.png",
+
+  /* Logos */
+  logos: "/STARFARM_maps_Eng/StoryMap_Photo/logos_row (1).png", // partner logos under the first illustration
+  footerLogos: "/STARFARM_maps_Eng/StoryMap_Photo/logos_row (1).png", // logos in the About us column
+
+  /* Maps (web pages shown in iframes) */
+  overview: "/STARFARM_maps_Eng/WebGIS_Provinces/index_province.html", // Vietnam Mekong Delta
+  salinity: "/STARFARM_maps_Eng/WebGIS_SWI/index_swi.html", // Saltwater Intrusion
+  methaneCf: "/STARFARM_maps_Eng/WebGIS_Methane/WebGIS_Methane_Scen1/index_me1.html", // 100% continuous flooding (left)
+  methaneAwd: "/STARFARM_maps_Eng/WebGIS_Methane/WebGIS_Methane_Scen11/index_me11.html", // 100% AWD (right)
+
+  /* Changes in Cultivation Practices maps */
+  pctchg: "/STARFARM_maps_Eng/WebGIS_Change/WebGIS_Change_PctChg_v2/index_pctchg_v2.html",
+  plantareachg: "/STARFARM_maps_Eng/WebGIS_Change/WebGIS_Change_PlantAreaChg_v2/index_pac_v2.html",
+
+  /* Total Crop Surface maps, one per province */
   province: {
-    all: "/STARFARM_maps_Vie/StoryMap_Photo/Lua_pattern copy.jpg", // "All provinces" slide (first slide): paste the map link between the quotes
-    angiang:
-      "/STARFARM_maps_Vie/WebGIS_TotalCropSurface/WebGIS_TotalCropSurface_AnGiang/index_tcs_ag.html",
-    camau: "/STARFARM_maps_Vie/WebGIS_TotalCropSurface/WebGIS_TotalCropSurface_CaMau/index_tcs_cm.html",
-    cantho: "/STARFARM_maps_Vie/WebGIS_TotalCropSurface/WebGIS_TotalCropSurface_CanTho/index_tcs_ct.html",
-    dongthap:
-      "/STARFARM_maps_Vie/WebGIS_TotalCropSurface/WebGIS_TotalCropSurface_DongThap/index_tcs_dt.html",
-    tayninh:
-      "/STARFARM_maps_Vie/WebGIS_TotalCropSurface/WebGIS_TotalCropSurface_TayNinh/index_tcs_tn.html",
-    vinhlong:
-      "/STARFARM_maps_Vie/WebGIS_TotalCropSurface/WebGIS_TotalCropSurface_VinhLong/index_tcs_vl.html",
-    // Total Crop Surface maps
+    all: "/STARFARM_maps_Eng/StoryMap_Photo/Lua_pattern copy.jpg", // "All provinces" slide (first slide): paste the map link between the quotes
+    angiang: "/STARFARM_maps_Eng/WebGIS_TotalCropSurface/WebGIS_TotalCropSurface_AnGiang/index_tcs_ag.html",
+    camau: "/STARFARM_maps_Eng/WebGIS_TotalCropSurface/WebGIS_TotalCropSurface_CaMau/index_tcs_cm.html",
+    cantho: "/STARFARM_maps_Eng/WebGIS_TotalCropSurface/WebGIS_TotalCropSurface_CanTho/index_tcs_ct.html",
+    dongthap: "/STARFARM_maps_Eng/WebGIS_TotalCropSurface/WebGIS_TotalCropSurface_DongThap/index_tcs_dt.html",
+    tayninh: "/STARFARM_maps_Eng/WebGIS_TotalCropSurface/WebGIS_TotalCropSurface_TayNinh/index_tcs_tn.html",
+    vinhlong: "/STARFARM_maps_Eng/WebGIS_TotalCropSurface/WebGIS_TotalCropSurface_VinhLong/index_tcs_vl.html",
   },
+
+  /* Cropping Intensity maps, one per year */
   intensity: {
-    2018: "/STARFARM_maps_Vie/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2018/index_ci2018.html",
-    2019: "/STARFARM_maps_Vie/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2019/index_ci2019.html",
-    2020: "/STARFARM_maps_Vie/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2020/index_ci2020.html",
-    2021: "/STARFARM_maps_Vie/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2021/index_ci2021.html",
-    2022: "/STARFARM_maps_Vie/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2022/index_ci2022.html",
-    2023: "/STARFARM_maps_Vie/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2023/index_ci2023.html",
-    2024: "/STARFARM_maps_Vie/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2024/index_ci2024.html",
-  }, // Cropping Intensity maps
-  salinity: "/STARFARM_maps_Vie/WebGIS_SWI/index_swi.html", // Salt Water Intrusion map
-  farmerHoe: "/STARFARM_maps_Vie/StoryMap_Photo/TrongLua7.png", // Farmer hoeing picture
-  tractor: "/STARFARM_maps_Vie/StoryMap_Photo/xekeo.png", // Tractor picture
-  methaneCf: "/STARFARM_maps_Vie/WebGIS_Methane/WebGIS_Methane_Scen1/index_me1.html", // Methane map, 100% continuous flooding (left)
-  methaneAwd: "/STARFARM_maps_Vie/WebGIS_Methane/WebGIS_Methane_Scen11/index_me11.html", // Methane map, 100% AWD (right)
-  boatLotus: "/STARFARM_maps_Vie/StoryMap_Photo/LotusHarvest.png", // Lotus harvest picture, bottom right
-  boatFishing: "/STARFARM_maps_Vie/StoryMap_Photo/Fishing.png", // Fishing picture, bottom right
-  favicon: "/STARFARM_maps_Vie/StoryMap_Photo/ACROSS_Logo.png", // logo shown on the browser tab
-  quoteBg: "/STARFARM_maps_Vie/assets/quote-bg.jpg", // picture behind the farmer quote
-  footerLogos: "/STARFARM_maps_Vie/StoryMap_Photo/logos_row (1).png", // logos at the bottom of the About us column
+    2018: "/STARFARM_maps_Eng/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2018/index_ci2018.html",
+    2019: "/STARFARM_maps_Eng/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2019/index_ci2019.html",
+    2020: "/STARFARM_maps_Eng/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2020/index_ci2020.html",
+    2021: "/STARFARM_maps_Eng/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2021/index_ci2021.html",
+    2022: "/STARFARM_maps_Eng/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2022/index_ci2022.html",
+    2023: "/STARFARM_maps_Eng/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2023/index_ci2023.html",
+    2024: "/STARFARM_maps_Eng/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2024/index_ci2024.html",
+  },
 };
-/* ===== GEOSERVER MAPS (optional) =====
-   Type a layer name to show a live GeoServer map in place of that picture; leave "" to keep the picture.
-   Layer names look like "workspace:layername" (several layers: "ws:a,ws:b").
-   Needs internet. If this page is on https, your GeoServer address must be https too. */
+
+/* Your website address for the share box, e.g. "https://my-site.com/story/".
+   Leave "" to use the address of the page being viewed. */
+const SHARE_URL = "";
+
 /* ============================================================
    2. GEOSERVER MAPS (optional)
+   Type a layer name to show a live GeoServer map in place of that picture;
+   leave "" to keep the picture.
+   Layer names look like "workspace:layername" (several layers: "ws:a,ws:b").
+   Needs internet, and the two Leaflet lines in index.html must be un-commented.
+   If this page is on https, your GeoServer address must be https too.
    ============================================================ */
 const GEO = {
   url: "http://localhost:8080/geoserver/wms", // your GeoServer WMS address
   basemap: "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", // background map; "" for none
-  center: [10.1, 105.6],
-  zoom: 8, // starting view [latitude, longitude] and zoom
+  center: [10.1, 105.6], // starting view: [latitude, longitude]
+  zoom: 8, // starting zoom
+
   overview: "", // Vietnam Mekong Delta map
-  salinity: "", // Salt Water Intrusion map
-  methaneCf: "",
-  methaneAwd: "", // methane maps (they pan and zoom together)
+  salinity: "", // Saltwater Intrusion map
+  methaneCf: "", // methane maps (they pan and zoom together)
+  methaneAwd: "",
   province: { all: "", angiang: "", dongthap: "", tayninh: "", vinhlong: "", cantho: "", camau: "" }, // Total Crop Surface
   intensity: { 2018: "", 2019: "", 2020: "", 2021: "", 2022: "", 2023: "", 2024: "" }, // Cropping Intensity
 };
@@ -68,8 +107,10 @@ const GEO = {
 /* ============================================================
    3. HELPERS AND PICTURE LOADING
    ============================================================ */
-const $ = (s) => document.querySelector(s),
-  NS = "http://www.w3.org/2000/svg";
+const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => document.querySelectorAll(selector);
+
+/* A picture that fails to load is hidden instead of showing a broken-image icon */
 document.addEventListener(
   "error",
   (e) => {
@@ -77,33 +118,39 @@ document.addEventListener(
   },
   true,
 );
-var LM = {};
-const RS = document.documentElement.style;
-RS.setProperty("--cover-bg", "url('" + IMG.cover + "')");
-RS.setProperty("--next-bg", "url('" + IMG.nextBg + "')");
-RS.setProperty("--quote-bg", "url('" + IMG.quoteBg + "')");
+
+/* Live (GeoServer) maps, filled in by section 12 */
+const liveMaps = {};
+
+/* Pass the picture paths to the stylesheet and the browser tab */
+const rootStyle = document.documentElement.style;
+rootStyle.setProperty("--cover-bg", "url('" + IMG.cover + "')");
+rootStyle.setProperty("--next-bg", "url('" + IMG.nextBg + "')");
+rootStyle.setProperty("--quote-bg", "url('" + IMG.quoteBg + "')");
 $("#favicon").href = IMG.favicon;
-/* Pictures load lazily */
-document.querySelectorAll("img[data-img]").forEach((i) => {
-  i.loading = "lazy";
-  i.decoding = "async";
-  i.src = IMG[i.dataset.img];
+
+/* Pictures: <img data-img="name"> gets its address from IMG.name, and loads lazily */
+$$("img[data-img]").forEach((img) => {
+  img.loading = "lazy";
+  img.decoding = "async";
+  img.src = IMG[img.dataset.img];
 });
-/* Map pages (iframes) load only when they are near the screen, and are emptied
-   again when far away, so the page never holds every map in memory at once */
+
+/* Map pages (<iframe data-img="name">) load only when they are near the screen, and are
+   emptied again when far away, so the page never holds every map in memory at once */
 const frameObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach(({ target, isIntersecting }) => {
-      clearTimeout(target._t);
+      clearTimeout(target._frameTimer);
       if (isIntersecting) {
         // load only if the map is still near after half a second (not while flying past it)
-        target._t = setTimeout(() => {
-          const s = target.getAttribute("src");
-          if (!s || s === "about:blank") target.src = target.dataset.src;
+        target._frameTimer = setTimeout(() => {
+          const currentSrc = target.getAttribute("src");
+          if (!currentSrc || currentSrc === "about:blank") target.src = target.dataset.src;
         }, 500);
       } else {
         // empty it only after it has been far away for 4 seconds
-        target._t = setTimeout(() => {
+        target._frameTimer = setTimeout(() => {
           if (target.getAttribute("src")) target.src = "about:blank";
         }, 4000);
       }
@@ -112,129 +159,192 @@ const frameObserver = new IntersectionObserver(
   { rootMargin: "400px 0px" },
 );
 
-document.querySelectorAll("iframe[data-img]").forEach((f) => {
-  f.dataset.src = IMG[f.dataset.img];
-  frameObserver.observe(f);
+$$("iframe[data-img]").forEach((frame) => {
+  frame.dataset.src = IMG[frame.dataset.img];
+  frameObserver.observe(frame);
 });
-/* Smooth scrolling without slowing the page: handlers run at most once per frame / after resizing stops */
-const onFrame = (fn) => {
-  let busy = false;
+
+/* Smooth scrolling without slowing the page:
+   handlers run at most once per frame / after resizing stops */
+const oncePerFrame = (fn) => {
+  let waiting = false;
   return () => {
-    if (busy) return;
-    busy = true;
+    if (waiting) return;
+    waiting = true;
     requestAnimationFrame(() => {
-      busy = false;
+      waiting = false;
       fn();
     });
   };
 };
+
 const debounce = (fn, ms = 150) => {
-  let t;
+  let timer;
   return () => {
-    clearTimeout(t);
-    t = setTimeout(fn, ms);
+    clearTimeout(timer);
+    timer = setTimeout(fn, ms);
   };
 };
-document.querySelectorAll(".ill").forEach((w) => {
-  const i = w.querySelector("[data-img]");
-  if (i) w.dataset.label = w.dataset.label.replace(/\(.*\)/, "(" + IMG[i.dataset.img] + ")");
+
+/* Placeholder labels of illustrations show the real picture path */
+$$(".ill").forEach((frame) => {
+  const img = frame.querySelector("[data-img]");
+  if (img) frame.dataset.label = frame.dataset.label.replace(/\(.*\)/, "(" + IMG[img.dataset.img] + ")");
 });
+
 /* ============================================================
-   4. LINE CHART DRAWING
+   4. CHART DRAWING
+   Both functions draw into an <svg> element that has a viewBox.
    ============================================================ */
-function line(svg, labels, vals, o) {
-  const W = +svg.viewBox.baseVal.width,
-    H = +svg.viewBox.baseVal.height,
-    L = 58,
-    R = 18,
-    T = 26,
-    B = o.B || 40,
-    n = vals.length;
-  const x = (i) => L + (i * (W - L - R)) / (n - 1),
-    y = (v) => H - B - ((v - o.min) / (o.max - o.min)) * (H - T - B);
-  let s = "";
-  for (let k = 0; k <= o.ticks; k++) {
-    const v = o.min + (k * (o.max - o.min)) / o.ticks;
-    s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#8aa0a8" stroke-opacity=".35"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" font-size="12">${o.tick(v)}</text>`;
+
+/* Line chart.
+   labels: text under each point;  values: one number per label.
+   options:
+     min, max, ticks   vertical range and number of grid lines
+     formatTick(v)     text on the vertical axis
+     formatValue(v)    text above each point
+     color             line colour
+     unit              vertical axis title
+     bottomPad         room under the chart for the labels (default 40)
+     rotateLabels      tilt the labels by 45° (for long labels)
+     labelEvery        show only every n-th label
+     valueLabelEvery   show only every n-th value (the last one is always shown) */
+function drawLineChart(svg, labels, values, options) {
+  const width = +svg.viewBox.baseVal.width;
+  const height = +svg.viewBox.baseVal.height;
+  const padLeft = 58;
+  const padRight = 18;
+  const padTop = 26;
+  const padBottom = options.bottomPad || 40;
+  const count = values.length;
+
+  const xAt = (i) => padLeft + (i * (width - padLeft - padRight)) / (count - 1);
+  const yAt = (v) =>
+    height - padBottom - ((v - options.min) / (options.max - options.min)) * (height - padTop - padBottom);
+
+  let markup = "";
+
+  // horizontal grid lines with their values
+  for (let k = 0; k <= options.ticks; k++) {
+    const v = options.min + (k * (options.max - options.min)) / options.ticks;
+    markup += `<line x1="${padLeft}" x2="${width - padRight}" y1="${yAt(v)}" y2="${yAt(v)}" stroke="#8aa0a8" stroke-opacity=".35"/><text x="${padLeft - 8}" y="${yAt(v) + 4}" text-anchor="end" font-size="12">${options.formatTick(v)}</text>`;
   }
-  labels.forEach((l, i) => {
-    if (!o.every || i % o.every === 0)
-      s += o.rot
-        ? `<text transform="translate(${x(i) + 4},${H - B + 14}) rotate(-45)" text-anchor="end">${l}</text>`
-        : `<text x="${x(i)}" y="${H - B + 20}" text-anchor="middle" font-size="12">${l}</text>`;
+
+  // labels under the chart
+  labels.forEach((label, i) => {
+    if (!options.labelEvery || i % options.labelEvery === 0) {
+      markup += options.rotateLabels
+        ? `<text transform="translate(${xAt(i) + 4},${height - padBottom + 14}) rotate(-45)" text-anchor="end">${label}</text>`
+        : `<text x="${xAt(i)}" y="${height - padBottom + 20}" text-anchor="middle" font-size="12">${label}</text>`;
+    }
   });
-  if (o.unit)
-    s += `<text transform="translate(11,${(T + H - B) / 2}) rotate(-90)" text-anchor="middle" style="font-weight:700;fill:var(--blue)">${o.unit}</text>`;
-  s += `<polyline fill="none" stroke="${o.color}" stroke-width="3" points="${vals.map((v, i) => x(i) + "," + y(v)).join(" ")}"/>`;
-  vals.forEach((v, i) => {
-    s += `<circle cx="${x(i)}" cy="${y(v)}" r="5" fill="${o.color}"/>`;
-    if (!o.sparse || i % o.sparse === 0 || i === n - 1)
-      s += `<text x="${x(i)}" y="${y(v) - 10}" text-anchor="middle" font-size="12">${o.fmt(v)}</text>`;
+
+  // vertical axis title
+  if (options.unit) {
+    markup += `<text transform="translate(11,${(padTop + height - padBottom) / 2}) rotate(-90)" text-anchor="middle" style="font-weight:700;fill:var(--blue)">${options.unit}</text>`;
+  }
+
+  // the line, then a dot and a value above each point
+  markup += `<polyline fill="none" stroke="${options.color}" stroke-width="3" points="${values.map((v, i) => xAt(i) + "," + yAt(v)).join(" ")}"/>`;
+  values.forEach((v, i) => {
+    markup += `<circle cx="${xAt(i)}" cy="${yAt(v)}" r="5" fill="${options.color}"/>`;
+    if (!options.valueLabelEvery || i % options.valueLabelEvery === 0 || i === count - 1) {
+      markup += `<text x="${xAt(i)}" y="${yAt(v) - 10}" text-anchor="middle" font-size="12">${options.formatValue(v)}</text>`;
+    }
   });
-  svg.innerHTML = s;
+
+  svg.innerHTML = markup;
 }
-/* 100% stacked area chart: series = [{name, color, v:[...]}], first series is drawn at the bottom */
-function stack100(svg, labels, series, o) {
-  const W = +svg.viewBox.baseVal.width,
-    H = +svg.viewBox.baseVal.height,
-    L = 58,
-    R = 18,
-    T = 20,
-    B = o.B || 40,
-    n = labels.length;
-  const x = (i) => L + (i * (W - L - R)) / (n - 1),
-    y = (p) => H - B - (p / 100) * (H - T - B);
-  const tot = labels.map((_, i) => series.reduce((a, r) => a + r.v[i], 0));
-  let s = "";
+
+/* 100% stacked area chart.
+   series: [{ name, color, v: [one number per label] }]; the first series is drawn at the bottom.
+   options: unit (vertical axis title), bottomPad (room for the labels and legend) */
+function drawStackedAreaChart(svg, labels, series, options) {
+  const width = +svg.viewBox.baseVal.width;
+  const height = +svg.viewBox.baseVal.height;
+  const padLeft = 58;
+  const padRight = 18;
+  const padTop = 20;
+  const padBottom = options.bottomPad || 40;
+  const count = labels.length;
+
+  const xAt = (i) => padLeft + (i * (width - padLeft - padRight)) / (count - 1);
+  const yAt = (percent) => height - padBottom - (percent / 100) * (height - padTop - padBottom);
+
+  // total of all series at each label, so every column adds up to 100%
+  const totals = labels.map((_, i) => series.reduce((sum, s) => sum + s.v[i], 0));
+
+  let markup = "";
+
+  // horizontal grid lines: 0%, 20% ... 100%
   for (let k = 0; k <= 5; k++) {
-    const p = k * 20;
-    s += `<line x1="${L}" x2="${W - R}" y1="${y(p)}" y2="${y(p)}" stroke="#8aa0a8" stroke-opacity=".35"/><text x="${L - 8}" y="${y(p) + 4}" text-anchor="end" font-size="12">${p}%</text>`;
+    const percent = k * 20;
+    markup += `<line x1="${padLeft}" x2="${width - padRight}" y1="${yAt(percent)}" y2="${yAt(percent)}" stroke="#8aa0a8" stroke-opacity=".35"/><text x="${padLeft - 8}" y="${yAt(percent) + 4}" text-anchor="end" font-size="12">${percent}%</text>`;
   }
-  labels.forEach((l, i) => {
-    s += `<text x="${x(i)}" y="${H - B + 18}" text-anchor="middle" font-size="12">${l}</text>`;
+
+  // labels under the chart and the vertical axis title
+  labels.forEach((label, i) => {
+    markup += `<text x="${xAt(i)}" y="${height - padBottom + 18}" text-anchor="middle" font-size="12">${label}</text>`;
   });
-  s += `<text transform="translate(11,${(T + H - B) / 2}) rotate(-90)" text-anchor="middle" style="font-weight:700;fill:var(--blue)">${o.unit}</text>`;
-  const base = labels.map(() => 0);
-  series.forEach((r) => {
-    const lo = base.slice(),
-      hi = base.map((b, i) => b + (r.v[i] / tot[i]) * 100);
-    const pts = hi.map((p, i) => x(i) + "," + y(p)).concat(lo.map((p, i) => x(i) + "," + y(p)).reverse());
-    s += `<polygon points="${pts.join(" ")}" fill="${r.color}" stroke="var(--card)" stroke-width="1" stroke-linejoin="round"><title>${r.name}</title></polygon>`;
-    hi.forEach((p, i) => (base[i] = p));
+  markup += `<text transform="translate(11,${(padTop + height - padBottom) / 2}) rotate(-90)" text-anchor="middle" style="font-weight:700;fill:var(--blue)">${options.unit}</text>`;
+
+  // one band per series, stacked on top of the previous one
+  const runningTop = labels.map(() => 0);
+  series.forEach((s) => {
+    const bottomEdge = runningTop.slice();
+    const topEdge = runningTop.map((base, i) => base + (s.v[i] / totals[i]) * 100);
+    const points = topEdge
+      .map((p, i) => xAt(i) + "," + yAt(p))
+      .concat(bottomEdge.map((p, i) => xAt(i) + "," + yAt(p)).reverse());
+    markup += `<polygon points="${points.join(" ")}" fill="${s.color}" stroke="var(--card)" stroke-width="1" stroke-linejoin="round"><title>${s.name}</title></polygon>`;
+    topEdge.forEach((p, i) => (runningTop[i] = p));
   });
-  /* legend: 3 columns under the chart */
-  const colW = (W - L - R) / 3;
-  series.forEach((r, k) => {
-    const lx = L + (k % 3) * colW,
-      ly = H - 30 + Math.floor(k / 3) * 18;
-    s += `<rect x="${lx}" y="${ly - 9}" width="11" height="11" rx="2" fill="${r.color}" stroke="#8aa0a8" stroke-opacity=".5" stroke-width=".7"/><text x="${lx + 16}" y="${ly + 1}" font-size="11.5">${r.name}</text>`;
+
+  // legend: 3 columns under the chart
+  const columnWidth = (width - padLeft - padRight) / 3;
+  series.forEach((s, k) => {
+    const legendX = padLeft + (k % 3) * columnWidth;
+    const legendY = height - 30 + Math.floor(k / 3) * 18;
+    markup += `<rect x="${legendX}" y="${legendY - 9}" width="11" height="11" rx="2" fill="${s.color}" stroke="#8aa0a8" stroke-opacity=".5" stroke-width=".7"/><text x="${legendX + 16}" y="${legendY + 1}" font-size="11.5">${s.name}</text>`;
   });
-  svg.innerHTML = s;
+
+  svg.innerHTML = markup;
 }
+
 /* ============================================================
    5. TOTAL CROP SURFACE: DATA, TABS, PREVIOUS / NEXT
    ============================================================ */
+
+/* --- 5a. Loading maps smoothly --- */
+
 /* Loads a map page in a hidden frame, then fades it in over the old one */
-function fadeTo(box, url) {
+function crossfadeMap(box, url) {
   box.classList.add("fade-box");
-  if (!url) {                                                // no map address yet: leave the box blank
-    box.querySelectorAll("iframe").forEach((f) => {
-      f.dataset.url = "";
-      f.classList.remove("show");
-      if (f.getAttribute("src")) f.src = "about:blank";
+
+  // no map address yet: leave the box blank
+  if (!url) {
+    box.querySelectorAll("iframe").forEach((frame) => {
+      frame.dataset.url = "";
+      frame.classList.remove("show");
+      if (frame.getAttribute("src")) frame.src = "about:blank";
     });
     return;
   }
+
   const current = box.querySelector("iframe.show");
-  if (current && current.dataset.url === url) return;       // already showing
-  if (!current) {                                            // first map: just load it
+  if (current && current.dataset.url === url) return; // already showing
+
+  // first map: just load it
+  if (!current) {
     const first = box.querySelector("iframe");
     first.dataset.url = url;
     first.src = url;
     first.classList.add("show");
     return;
   }
-  let next = [...box.querySelectorAll("iframe")].find((f) => f !== current);
+
+  // otherwise load the new map in the spare frame (made if needed) and fade between the two
+  let next = [...box.querySelectorAll("iframe")].find((frame) => frame !== current);
   if (!next) {
     next = document.createElement("iframe");
     next.title = current.title;
@@ -242,7 +352,7 @@ function fadeTo(box, url) {
   }
   next.dataset.url = url;
   next.onload = () => {
-    if (next.dataset.url !== url) return;                    // reader already moved on
+    if (next.dataset.url !== url) return; // reader already moved on
     next.classList.add("show");
     current.classList.remove("show");
     current.classList.add("leaving");
@@ -255,28 +365,36 @@ function fadeTo(box, url) {
   next.src = url;
 }
 
-/* Shows a map page in a box: waits a moment (so fast clicking/scrolling does not start
-   many loads) and only loads while the box is near the screen */
 /* Remember when the page last scrolled, so maps load only once scrolling slows down */
-let lastScroll = 0;
-addEventListener("scroll", () => { lastScroll = performance.now(); }, { passive: true });
+let lastScrollTime = 0;
+addEventListener(
+  "scroll",
+  () => {
+    lastScrollTime = performance.now();
+  },
+  { passive: true },
+);
 
-const nearBoxes = new Set();
-const boxObserver = new IntersectionObserver(
+/* Map boxes that are currently near the screen */
+const nearbyMapBoxes = new Set();
+
+/* Watches the map boxes: remembers which are near, and empties the ones that stay far away */
+const mapBoxObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach(({ target, isIntersecting }) => {
-      clearTimeout(target._t);
+      clearTimeout(target._unloadTimer);
       if (isIntersecting) {
-        nearBoxes.add(target);
-        if (target._want) showMap(target, target._want, 500);
+        nearbyMapBoxes.add(target);
+        if (target._wantedUrl) showMap(target, target._wantedUrl, 500);
       } else {
-        nearBoxes.delete(target);
-        clearTimeout(target._timer);               // cancel a load that has not started
-        target._t = setTimeout(() => {             // empty only after 4 seconds away
-          target.querySelectorAll("iframe").forEach((f) => {
-            f.dataset.url = "";
-            f.classList.remove("show");
-            if (f.getAttribute("src")) f.src = "about:blank";
+        nearbyMapBoxes.delete(target);
+        clearTimeout(target._loadTimer); // cancel a load that has not started
+        target._unloadTimer = setTimeout(() => {
+          // empty only after 4 seconds away
+          target.querySelectorAll("iframe").forEach((frame) => {
+            frame.dataset.url = "";
+            frame.classList.remove("show");
+            if (frame.getAttribute("src")) frame.src = "about:blank";
           });
         }, 4000);
       }
@@ -284,25 +402,35 @@ const boxObserver = new IntersectionObserver(
   },
   { rootMargin: "400px 0px" },
 );
-function showMap(box, url, wait) {
-  box._want = url;
-  clearTimeout(box._timer);
+
+/* Shows a map page in a box. Waits a moment (so fast clicking/scrolling does not start
+   many loads) and only loads while the box is near the screen. */
+function showMap(box, url, waitMs) {
+  box._wantedUrl = url;
+  clearTimeout(box._loadTimer);
   const tryLoad = () => {
-    if (performance.now() - lastScroll < 250) {    // still scrolling: wait a little more
-      box._timer = setTimeout(tryLoad, 250);
+    // still scrolling: wait a little more
+    if (performance.now() - lastScrollTime < 250) {
+      box._loadTimer = setTimeout(tryLoad, 250);
       return;
     }
-    if (nearBoxes.has(box)) fadeTo(box, url);
+    if (nearbyMapBoxes.has(box)) crossfadeMap(box, url);
   };
-  box._timer = setTimeout(tryLoad, wait);
+  box._loadTimer = setTimeout(tryLoad, waitMs);
 }
-boxObserver.observe(document.querySelector("#pmap").parentElement);
-boxObserver.observe(document.querySelector("#imap"));
 
-const yrs = [2018, 2019, 2020, 2021, 2022, 2023, 2024];
+const provinceMapBox = $("#pmap").parentElement;
+const intensityMapBox = $("#imap");
+mapBoxObserver.observe(provinceMapBox);
+mapBoxObserver.observe(intensityMapBox);
+
+/* --- 5b. Data --- */
+
+const YEARS = [2018, 2019, 2020, 2021, 2022, 2023, 2024];
+
 /* Exact crop surface (km²) per province, 2018–2024, used by the 100% stacked area chart.
    Colours are the province colours from the WebGIS legend. */
-const STACK = [
+const PROVINCE_SERIES = [
   { name: "An Giang", color: "#f5eb1a", v: [12631.6, 12674.1, 12324.1, 12515.8, 11798.2, 11380.2, 12398.6] },
   { name: "Cà Mau", color: "#a9deea", v: [2221.5, 2216.2, 2195.5, 2211.8, 2072.9, 1835, 2099] },
   { name: "Cần Thơ", color: "#f2e08f", v: [6717, 6658.9, 6543.5, 6604.2, 6100.1, 5481.2, 5919.4] },
@@ -310,494 +438,619 @@ const STACK = [
   { name: "Tây Ninh", color: "#ebaacc", v: [4891.9, 4756.2, 4789.1, 4841.5, 4487.3, 4118.8, 4640.4] },
   { name: "Vĩnh Long", color: "#bfda6e", v: [3260.8, 3283.6, 2940.5, 2907.1, 2357.3, 2097.8, 2215.3] },
 ];
-const P = {
-  "Cả vùng": {
+
+/* One entry per slide, in the order of the tabs.
+     v      crop surface in thousand km² for 2018–2024 (the line chart)
+     stack  true = draw the stacked area chart instead (the "All provinces" slide)
+     h      headline;  t: text under it
+     m      key of the map in IMG.province / GEO.province */
+const PROVINCES = {
+  "All provinces": {
     stack: true,
-    h: "Tính đến năm 2023, tổng diện tích đất canh tác của sáu tỉnh đã giảm khoảng 18%.",
-    t: "Tổng diện tích đất canh tác của sáu tỉnh giảm từ khoảng 36,100 km² năm 2018 xuống còn 29,600 km² năm 2023, sau đó phục hồi lên 32,300 km² năm 2024, vẫn thấp hơn điểm khởi đầu khoảng 10%. Biểu đồ thể hiện tỷ lệ từng tỉnh trong tổng thể: An Giang tăng từ 35% lên 38%, trong khi Vĩnh Long (9% xuống 7%) và Đồng Tháp (18% xuống 16%) thấy tỷ lệ giảm.",
+    h: "Together, the six provinces lost about 18% of their crop surface by 2023.",
+    t: "Combined crop surface fell from about 36,100 km² in 2018 to 29,600 km² in 2023, then recovered to 32,300 km² in 2024, still about 10% below the starting point. The chart shows each province’s share of that total: An Giang grew from 35% to 38% of the total, while Vĩnh Long (9% to 7%) and Đồng Tháp (18% to 16%) saw their share shrink.",
     m: "all",
   },
   "An Giang": {
     v: [12.6, 12.7, 12.3, 12.5, 11.8, 11.4, 12.4],
-    h: "Có diện tích canh tác lớn nhất, giảm nhẹ trong năm 2023 nhưng phục hồi gần như hoàn toàn trong năm 2024.",
-    t: "An Giang có diện tích canh tác lớn nhất, luôn duy trì trên 12,000 km². Xu hướng tuân theo quy luật tổng thể như các tỉnh khác, giảm xuống 11,400 km² vào năm 2023 nhưng đạt được sự phục hồi mạnh mẽ 12,400 km² vào năm 2024, gần như khớp với mức trước khi giảm.",
+    h: "The largest province dipped slightly in 2023 but rebounded almost fully in 2024.",
+    t: "The largest province by crop area, consistently above 12,000 km². It followed the same overall pattern as other provinces, dipping to 11,400 km² in 2023 but achieving a strong rebound, reaching 12,400 km² in 2024, nearly matching pre-decline levels.",
     m: "angiang",
   },
   "Đồng Tháp": {
     v: [6.4, 6.2, 5.6, 5.7, 5.3, 4.7, 5.0],
-    h: "Giảm dần theo từng năm, kết thúc năm 2024 vẫn còn thấp hơn mức năm 2018.",
-    t: "Đồng Tháp đã trải qua sự sụt giảm dần đều và kéo dài từ 6,400 km² vào năm 2018 xuống còn 4,700 km² vào năm 2023. Sự phục hồi vào năm 2024 đã đưa diện tích canh tác lên 5,000 km², nhưng vẫn còn thấp hơn 2018 đầu đáng kể.",
+    h: "Declined gradually year over year, ending 2024 still below its 2018 level.",
+    t: "This province experienced a gradual, sustained decline from 6,400 km² in 2018 to 4,700 km² in 2023. Recovery in 2024 brought crop surface to 5,000 km², remaining well below its starting point.",
     m: "dongthap",
   },
   "Tây Ninh": {
     v: [4.9, 4.8, 4.8, 4.8, 4.5, 4.1, 4.6],
-    h: "Duy trì ở mức ổn định trong nhiều năm trước khi giảm mạnh vào năm 2023, sau đó phục hồi một phần.",
-    t: "Diện tích canh tác duy trì ở mức ổn định khoảng 4,800–4,900 km² trong bốn năm liên tiếp trước khi giảm dần xuống còn 4,100 km² vào năm 2023, sau đó phục hồi lên 4,600 km² vào năm 2024.",
+    h: "Held flat for years before sliding in 2023, then partially recovering.",
+    t: "Crop surface remained flat at approximately 4,800–4,900 km² for four consecutive years before declining steadily to 4,100 km² in 2023, followed by a recovery to 4,600 km² in 2024.",
     m: "tayninh",
   },
   "Vĩnh Long": {
     v: [3.3, 3.3, 2.9, 2.9, 2.4, 2.1, 2.2],
-    h: "Chịu tổn thất nặng nề nhất, mất hơn 1/3 diện tích đất canh tác vào năm 2023.",
-    t: "Vĩnh Long ghi nhận sự sụt giảm mạnh nhất trong số sáu tỉnh, giảm từ 3,300 km² vào năm 2018 xuống còn 2,100 km² vào năm 2023, mất hơn một phần ba diện tích đất canh tác. Sự phục hồi vào năm 2024 là tối thiểu, chỉ đạt 2,200 km².",
+    h: "Suffered the steepest drop of any province, losing over a third of its cropland by 2023.",
+    t: "This province recorded the steepest decline of all six, falling from 3,300 km² in 2018 to 2,100 km² in 2023, a loss exceeding one-third of its cropland. The 2024 recovery was minimal, reaching only 2,200 km².",
     m: "vinhlong",
   },
   "Cần Thơ": {
     v: [6.7, 6.7, 6.5, 6.6, 6.1, 5.5, 5.9],
-    h: "Duy trì ở mức ổn định cho đến năm 2021, sau đó giảm và chỉ phục hồi một phần vào năm 2024.",
-    t: "Diện tích canh tác duy trì ở mức ổn định khoảng 6,500–6,700 km² qua năm 2021, sau đó giảm liên tục xuống còn 5,500 km² vào năm 2023, với sự phục hồi một phần lên 5,900 km² vào năm 2024.",
+    h: "Stable until 2021, then declined and only partly rebounded by 2024.",
+    t: "Crop surface remained relatively stable at 6,500–6,700 km² through 2021, followed by two consecutive years of decline to 5,500 km² in 2023, with a partial recovery to 5,900 km² in 2024.",
     m: "cantho",
   },
   "Cà Mau": {
     v: [2.2, 2.2, 2.2, 2.2, 2.1, 1.8, 2.1],
-    h: "Nhỏ nhất về diện tích canh tác, giảm xuống còn 1,800 km² vào năm 2023 và chưa hoàn toàn phục hồi.",
-    t: "Cà Mau có diện tích canh tác nhỏ nhất. Diện tích canh tác duy trì ở mức ổn định gần 2,200 km² qua năm 2021, sau đó giảm xuống còn 1,800 km² vào năm 2023, và chỉ phục hồi một phần lên 2,100 km² vào năm 2024 nhưng vẫn thấp hơn mức năm 2018.",
+    h: "The smallest province by crop area dipped to 1,800 km² in 2023 and hasn’t fully recovered.",
+    t: "The smallest province by crop area. Cropland remained steady near 2,200 km² through 2021, declined to a low of 1,800 km² in 2023, and recovered only partially to 2,100 km² in 2024 yet still below its 2018 baseline.",
     m: "camau",
   },
 };
-const tabs = $("#tabs");
-const ks = Object.keys(P);
-let ci = 0;
-function show(name) {
-  const p = P[name];
-  ci = ks.indexOf(name);
-  $("#cnt").textContent = ci + 1 + " / " + ks.length;
-  $("#head").textContent = p.h;
-  $("#ct").textContent = p.stack ? "Cơ cấu diện tích trồng lúa" : name;
-  $("#txt").textContent = p.t;
-  $("#pmap").parentElement.dataset.label = IMG.province[p.m]
+
+/* --- 5c. Showing one slide --- */
+
+const provinceTabs = $("#tabs");
+const provinceNames = Object.keys(PROVINCES);
+let currentProvinceIndex = 0;
+
+function showProvince(name) {
+  const province = PROVINCES[name];
+  currentProvinceIndex = provinceNames.indexOf(name);
+
+  // text and counter
+  $("#cnt").textContent = currentProvinceIndex + 1 + " / " + provinceNames.length;
+  $("#head").textContent = province.h;
+  $("#ct").textContent = province.stack ? "Share of total crop surface" : name;
+  $("#txt").textContent = province.t;
+
+  // map (or the placeholder text while no map link is set)
+  provinceMapBox.dataset.label = IMG.province[province.m]
     ? "Map: selected province highlighted"
     : "Map: all provinces (add the link in IMG.province.all, script.js)";
-  showMap($("#pmap").parentElement, IMG.province[p.m], 200);
-  document.querySelector(".crop").classList.toggle("is-all", !!p.stack);
-  onProv(p.m);
-  $("#svg").setAttribute("aria-label", p.stack ? "Share of total crop surface by province, 2018 to 2024" : "Crop surface 2018 to 2024");
-  if (p.stack)
-    stack100($("#svg"), yrs, STACK, { B: 62, unit: "% diện tích trồng lúa" });
-  else
-  line($("#svg"), yrs, p.v, {
-    min: 0,
-    max: 14,
-    ticks: 7,
-    unit: "km²",
-    color: "var(--line)",
-    tick: (v) => (v ? v + "K" : "0"),
-    fmt: (v) => v + "K",
-  });
-  tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.textContent === name));
+  showMap(provinceMapBox, IMG.province[province.m], 200);
+  $(".crop").classList.toggle("is-all", !!province.stack);
+  updateLiveProvinceLayer(province.m);
+
+  // chart
+  $("#svg").setAttribute(
+    "aria-label",
+    province.stack ? "Share of total crop surface by province, 2018 to 2024" : "Crop surface 2018 to 2024",
+  );
+  if (province.stack) {
+    drawStackedAreaChart($("#svg"), YEARS, PROVINCE_SERIES, { bottomPad: 62, unit: "share of total" });
+  } else {
+    drawLineChart($("#svg"), YEARS, province.v, {
+      min: 0,
+      max: 14,
+      ticks: 7,
+      unit: "km²",
+      color: "var(--line)",
+      formatTick: (v) => (v ? v + "K" : "0"),
+      formatValue: (v) => v + "K",
+    });
+  }
+
+  // highlight the matching tab
+  provinceTabs
+    .querySelectorAll("button")
+    .forEach((button) => button.setAttribute("aria-pressed", button.textContent === name));
 }
-Object.keys(P).forEach((k) => {
-  const b = document.createElement("button");
-  b.textContent = k;
-  b.onclick = () => show(k);
-  tabs.append(b);
+
+/* One tab per slide */
+provinceNames.forEach((name) => {
+  const button = document.createElement("button");
+  button.textContent = name;
+  button.onclick = () => showProvince(name);
+  provinceTabs.append(button);
 });
-document.querySelectorAll(".nav-prev").forEach((b) => (b.onclick = () => show(ks[(ci - 1 + ks.length) % ks.length])));
-document.querySelectorAll(".nav-next").forEach((b) => (b.onclick = () => show(ks[(ci + 1) % ks.length])));
-show(ks[0]);
+
+/* Previous / next buttons (there are several sets: desktop arrows and small-screen arrows) */
+$$(".nav-prev").forEach((button) => {
+  button.onclick = () =>
+    showProvince(provinceNames[(currentProvinceIndex - 1 + provinceNames.length) % provinceNames.length]);
+});
+$$(".nav-next").forEach((button) => {
+  button.onclick = () => showProvince(provinceNames[(currentProvinceIndex + 1) % provinceNames.length]);
+});
+
+showProvince(provinceNames[0]);
+
 /* ============================================================
    6. CROPPING INTENSITY: STEPS THAT SCROLL WITH THE MAP
    ============================================================ */
-const S = [
+
+/* One step per year: [year, headline, text] */
+const INTENSITY_STEPS = [
   [
     2018,
-    "Các tỉnh nông nghiệp trọng điểm cho thấy hiện tượng canh tác trên diện tích lớn, với màu xanh đậm gần như đồng đều.",
-    "Năm 2018 cho thấy các tỉnh nông nghiệp trọng điểm: An Giang, Đồng Tháp, Cần Thơ và Vĩnh Long được tô màu xanh đậm, cho thấy diện tích đất canh tác 2-3 lần/năm. Cà Mau ở phía nam có màu nhạt hơn, phản ánh cảnh quan chủ yếu là ven biển chứ không phải đất trồng trọt.",
+    "Major farming provinces show intense, near-uniform dark-green cropping.",
+    "This baseline year shows core farming provinces: An Giang, Đồng Tháp, Cần Thơ, and Vĩnh Long in dark green, indicating land cultivated 2–3 times per year. Cà Mau, in the south, appears pale, reflecting its predominantly coast-based landscape rather than cropland.",
   ],
   [
     2019,
-    "Hầu như không thay đổi so với năm 2018.",
-    "Tình hình gần như tương tự năm 2018, không có thay đổi đáng kể nào được ghi nhận.",
+    "Nearly unchanged from 2018.",
+    "Conditions are nearly identical to 2018, with no significant change observed.",
   ],
   [
     2020,
-    "Các vùng xanh lá cây light-green bắt đầu xuất hiện, chủ yếu ở phía nam Cần Thơ.",
-    "Các dấu hiệu đầu tiên của sự thay đổi xuất hiện, với các vùng xanh lá cây light-green xuất hiện, đặc biệt là ở phía nam Cần Thơ. Mặc dù nhỏ bé, bản đồ không còn đồng đều nữa.",
+    "Light-green patches begin appearing, mainly in southern Cần Thơ.",
+    "The first signs of change emerge, with small light-green patches appearing, particularly in southern Cần Thơ. While minor, the map is no longer uniform.",
   ],
   [
     2021,
-    "Vẫn chủ yếu là màu đậm, nhưng sự phân bố không đều từ năm 2020 vẫn tiếp tục.",
-    "Vùng châu thổ vẫn chủ yếu có màu xanh đậm, mặc dù các mảng màu được xác định vào năm 2020 vẫn còn tồn tại. Cường độ canh tác nhìn chung vẫn cao, nhưng sự phân bố không đồng đều như những năm trước.",
+    "Still mostly intense, but 2020’s patchiness persists.",
+    "The delta remains predominantly dark green, though the patches identified in 2020 persist. Farming intensity remains high overall, but distribution is less even than in prior years.",
   ],
   [
     2022,
-    "Các mảng màu nhạt lan rộng hơn nữa ở Cần Thơ và Cà Mau.",
-    "Một sự thay đổi rõ rệt hơn đang hiện hữu. Những mảng màu nhạt lan rộng khắp phía nam Cần Thơ và xung quanh Cà Mau. An Giang và Đồng Tháp vẫn giữ được màu xanh đậm, nhưng toàn bộ bản đồ giờ đây trông lốm đốm.",
+    "Pale patches spread further through Cần Thơ and Cà Mau.",
+    "A more pronounced shift is evident. Pale patches spread through southern Cần Thơ and around Cà Mau. An Giang and Đồng Tháp retain their dark-green intensity, but the overall map now appears speckled.",
   ],
   [
     2023,
-    "Sự rời rạc ngày càng sâu sắc và lan rộng về phía Vĩnh Long và bờ biển.",
-    "Sự lốm đốm ngày càng sâu sắc, với nhiều xã có màu nhạt hơn, đặc biệt là gần Vĩnh Long và dọc theo bờ biển. Các khu vực canh tác cường độ cao vẫn tồn tại, cho thấy một mẫu mã không đều của sự suy giảm.",
+    "Patchiness deepens and spreads toward Vĩnh Long and the coast.",
+    "Patchiness intensifies further, with more communes lightening in color, particularly near Vĩnh Long and along the coast. Pockets of high-intensity farming remain, indicating an uneven pattern of decline.",
   ],
   [
     2024,
-    "Vùng châu thổ trông có vẻ ít được canh tác thâm canh hơn so với năm 2018, mặc dù vẫn còn những khu vực canh tác mạnh.",
-    "Canh tác thâm canh và thâm canh hiện cùng tồn tại trên khắp đồng bằng. An Giang và Đồng Tháp vẫn tiếp tục canh tác thâm canh, nhưng những mảng đất bạc màu xuất hiện nhiều ở những nơi khác. So với năm 2018, nhìn chung đồng bằng ít xanh hơn hẳn.",
+    "The delta looks visibly less intensively farmed than in 2018, despite pockets of strong farming remaining.",
+    "High- and low-intensity farming now coexist across the delta. An Giang and Đồng Tháp continue to farm intensively, but pale patches are common elsewhere. Compared to 2018, the delta is visibly less green overall.",
   ],
 ];
-const st = $("#steps");
-S.forEach(([y, h, t]) => {
-  const d = document.createElement("div");
-  d.className = "step";
-  d.dataset.y = y;
-  d.innerHTML = `<h3>${y}</h3><h4>${h}</h4><p>${t}</p>`;
-  st.append(d);
-});
-const stepEls = [...document.querySelectorAll(".step")];
-const yearBox = $("#years");
-let curStep = -1;
-let lockUntil = 0;                 // while a year button is scrolling the page
 
-/* Year buttons */
-S.forEach(([y], i) => {
-  const b = document.createElement("button");
-  b.type = "button";
-  b.textContent = y;
-  b.onclick = () => goToStep(i);
-  yearBox.append(b);
+/* Build the text steps */
+const stepsContainer = $("#steps");
+INTENSITY_STEPS.forEach(([year, headline, text]) => {
+  const step = document.createElement("div");
+  step.className = "step";
+  step.dataset.y = year;
+  step.innerHTML = `<h3>${year}</h3><h4>${headline}</h4><p>${text}</p>`;
+  stepsContainer.append(step);
+});
+
+const stepElements = [...$$(".step")];
+const yearButtons = $("#years");
+let currentStep = -1;
+let scrollLockUntil = 0; // while a year button is scrolling the page, scroll events are ignored
+
+/* Build the year buttons */
+INTENSITY_STEPS.forEach(([year], i) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = year;
+  button.onclick = () => goToStep(i);
+  yearButtons.append(button);
 });
 
 /* The line on the screen that decides which year is "current" */
 function readingLine() {
-  const st = $(".side .sticky").getBoundingClientRect();
-  if (innerWidth < 1000) return st.bottom + (innerHeight - st.bottom) * 0.3;   // phones and tablets: unchanged
-  const nav = $("header").getBoundingClientRect().height;
-  return nav + (innerHeight - nav) / 2;      // desktop: the middle of the area under the nav bar
+  const sticky = $(".side .sticky").getBoundingClientRect();
+  // phones and tablets: a bit below the map
+  if (innerWidth < 1000) return sticky.bottom + (innerHeight - sticky.bottom) * 0.3;
+  // desktop: the middle of the area under the nav bar
+  const navHeight = $("header").getBoundingClientRect().height;
+  return navHeight + (innerHeight - navHeight) / 2;
 }
 
-/* Show year number k: text highlight, button, map */
-function applyStep(k) {
-  if (k === curStep) return;
-  curStep = k;
-  stepEls.forEach((s, i) => s.classList.toggle("on", i === k));
-  yearBox.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i === k));
-  const y = stepEls[k].dataset.y;
-  showMap($("#imap"), IMG.intensity[y], 300);   // smooth fade, loads only when near the screen
-  onYear(y);
-  $("#imap").dataset.label = "Intensity map, " + y;
+/* Show step number i: text highlight, button, map */
+function applyStep(i) {
+  if (i === currentStep) return;
+  currentStep = i;
+  stepElements.forEach((step, n) => step.classList.toggle("on", n === i));
+  yearButtons.querySelectorAll("button").forEach((button, n) => button.setAttribute("aria-pressed", n === i));
+  const year = stepElements[i].dataset.y;
+  showMap(intensityMapBox, IMG.intensity[year], 300); // smooth fade, loads only when near the screen
+  updateLiveYearLayer(year);
+  intensityMapBox.dataset.label = "Intensity map, " + year;
 }
 
-/* Scrolling picks the year */
-function syncStep() {
-  if (performance.now() < lockUntil) return;   // a button click is moving the page
-  const ref = readingLine();
-  let k = 0;
-  stepEls.forEach((s, i) => { if (s.getBoundingClientRect().top <= ref) k = i; });
-  applyStep(k);
+/* Scrolling picks the year: the last step whose top is above the reading line */
+function syncStepWithScroll() {
+  if (performance.now() < scrollLockUntil) return; // a button click is moving the page
+  const line = readingLine();
+  let index = 0;
+  stepElements.forEach((step, i) => {
+    if (step.getBoundingClientRect().top <= line) index = i;
+  });
+  applyStep(index);
 }
 
 /* Clicking a button picks the year AND scrolls the text to it */
 function goToStep(i) {
   applyStep(i);
-  lockUntil = performance.now() + 1200;        // ignore scroll events while the page glides
-  const r = stepEls[i].getBoundingClientRect();
-  const move = innerWidth < 1000
-    ? r.top - readingLine() + 2                // phones: text starts under the map
-    : r.top + r.height / 2 - readingLine();    // desktop: text centred
-  scrollBy({ top: move, behavior: "smooth" });
+  scrollLockUntil = performance.now() + 1200; // ignore scroll events while the page glides
+  const rect = stepElements[i].getBoundingClientRect();
+  const distance =
+    innerWidth < 1000
+      ? rect.top - readingLine() + 2 // phones: text starts under the map
+      : rect.top + rect.height / 2 - readingLine(); // desktop: text centred
+  scrollBy({ top: distance, behavior: "smooth" });
 }
 
-addEventListener("scrollend", () => { lockUntil = 0; });
-addEventListener("scroll", onFrame(syncStep), { passive: true });
+addEventListener("scrollend", () => {
+  scrollLockUntil = 0;
+});
+addEventListener("scroll", oncePerFrame(syncStepWithScroll), { passive: true });
 addEventListener(
   "resize",
   debounce(() => {
-    curStep = -1;
-    syncStep();
+    currentStep = -1;
+    syncStepWithScroll();
   }),
 );
-syncStep();
+syncStepWithScroll();
+
 /* ============================================================
    7. METHANE: CHARTS AND SWIPE COMPARE
    ============================================================ */
-const lab = Array.from({ length: 11 }, (_, i) => i * 10 + "% AWD");
-line($("#m1"), lab, [1596, 1516, 1436, 1357, 1277, 1197, 1117, 1037, 957.9, 878, 798.2], {
+
+/* Charts: 11 scenarios from 0% to 100% Alternate Wetting and Drying */
+const awdLabels = Array.from({ length: 11 }, (_, i) => i * 10 + "% AWD");
+
+drawLineChart($("#m1"), awdLabels, [1596, 1516, 1436, 1357, 1277, 1197, 1117, 1037, 957.9, 878, 798.2], {
   min: 600,
   max: 1800,
   ticks: 6,
-  B: 70,
-  rot: 1,
+  bottomPad: 70,
+  rotateLabels: true,
   unit: "ton",
   color: "var(--line)",
-  tick: (v) => (v < 1000 ? v + "K" : (v / 1000).toFixed(1).replace(".0", "") + "M"),
-  fmt: (v) => (v >= 1000 ? Math.round(v / 100) / 10 + "M" : v + "K"),
+  formatTick: (v) => (v < 1000 ? v + "K" : (v / 1000).toFixed(1).replace(".0", "") + "M"),
+  formatValue: (v) => (v >= 1000 ? Math.round(v / 100) / 10 + "M" : v + "K"),
 });
-line($("#m2"), lab, [376.8, 357.9, 339.1, 320.3, 301.4, 282.6, 263.7, 244.9, 226.1, 207.2, 188.4], {
-  min: 150,
-  max: 400,
-  ticks: 5,
-  B: 70,
-  rot: 1,
-  unit: "kg/ha",
-  color: "#c93b4b",
-  tick: (v) => v,
-  fmt: (v) => v,
-});
-const sw = $("#sw"),
-  swh = $("#swh");
-function setP(p) {
-  p = Math.max(0, Math.min(100, p));
-  sw.style.setProperty("--p", p + "%");
-  swh.setAttribute("aria-valuenow", Math.round(p));
+
+drawLineChart(
+  $("#m2"),
+  awdLabels,
+  [376.8, 357.9, 339.1, 320.3, 301.4, 282.6, 263.7, 244.9, 226.1, 207.2, 188.4],
+  {
+    min: 150,
+    max: 400,
+    ticks: 5,
+    bottomPad: 70,
+    rotateLabels: true,
+    unit: "kg/ha",
+    color: "#c93b4b",
+    formatTick: (v) => v,
+    formatValue: (v) => v,
+  },
+);
+
+/* Swipe compare: the draggable bar splits the two methane maps.
+   The page sets the CSS variable --p (0%–100%) on the swipe box; the stylesheet does the rest. */
+const swipe = $("#sw");
+const swipeHandle = $("#swh");
+
+function setSwipePosition(percent) {
+  percent = Math.max(0, Math.min(100, percent));
+  swipe.style.setProperty("--p", percent + "%");
+  swipeHandle.setAttribute("aria-valuenow", Math.round(percent));
 }
-function drag(e) {
-  const r = sw.getBoundingClientRect();
-  setP(((e.clientX - r.left) / r.width) * 100);
+
+function dragSwipe(e) {
+  const rect = swipe.getBoundingClientRect();
+  setSwipePosition(((e.clientX - rect.left) / rect.width) * 100);
 }
-sw.addEventListener("pointerdown", (e) => {
-  if (sw.querySelector(".lm") && !e.target.closest(".bar")) return;
-  if (e.target.closest(".map-shield") && !e.target.closest(".bar")) return;   // first click only unlocks the map
-  sw.setPointerCapture(e.pointerId);
-  drag(e);
-  sw.onpointermove = drag;
+
+swipe.addEventListener("pointerdown", (e) => {
+  if (swipe.querySelector(".lm") && !e.target.closest(".bar")) return; // live map: only the bar drags
+  if (e.target.closest(".map-shield") && !e.target.closest(".bar")) return; // first click only unlocks the map
+  swipe.setPointerCapture(e.pointerId);
+  dragSwipe(e);
+  swipe.onpointermove = dragSwipe;
 });
-sw.addEventListener("pointerup", () => {
-  sw.onpointermove = null;
+swipe.addEventListener("pointerup", () => {
+  swipe.onpointermove = null;
 });
-sw.addEventListener("pointercancel", () => {
-  sw.onpointermove = null;
+swipe.addEventListener("pointercancel", () => {
+  swipe.onpointermove = null;
 });
-swh.addEventListener("keydown", (e) => {
-  const v = +swh.getAttribute("aria-valuenow");
+
+/* Keyboard: left / right arrows move the bar */
+swipeHandle.addEventListener("keydown", (e) => {
+  const current = +swipeHandle.getAttribute("aria-valuenow");
   if (e.key === "ArrowLeft") {
     e.preventDefault();
-    setP(v - 5);
+    setSwipePosition(current - 5);
   }
   if (e.key === "ArrowRight") {
     e.preventDefault();
-    setP(v + 5);
+    setSwipePosition(current + 5);
   }
 });
-/* The two Methane maps talk to each other through this page */
+
+/* The two methane maps (iframes) keep each other in sync: each one sends its view to this
+   page, and this page passes it on to the other one */
 addEventListener("message", (e) => {
-  const m = e.data;
-  if (!m || typeof m.type !== "string" || !m.type.startsWith("methane-")) return;
-  document.querySelectorAll("#sw iframe").forEach((f) => {
-    if (f.contentWindow && f.contentWindow !== e.source) f.contentWindow.postMessage(m, "*");
+  const message = e.data;
+  if (!message || typeof message.type !== "string" || !message.type.startsWith("methane-")) return;
+  $$("#sw iframe").forEach((frame) => {
+    if (frame.contentWindow && frame.contentWindow !== e.source)
+      frame.contentWindow.postMessage(message, "*");
   });
 });
+
 /* ============================================================
-   8. NAVIGATION BAR HIGHLIGHT AND SIZING
+   8. NAVIGATION BAR: HIGHLIGHT AND SIZING
    ============================================================ */
-const nav = [...document.querySelectorAll("header a")],
-  tg = nav.map((a) => $(a.getAttribute("href")));
-let lastK = -1;
-function act() {
-  let k = 0;
-  tg.forEach((t, i) => {
-    if (t.getBoundingClientRect().top < innerHeight * 0.4) k = i;
+const header = $("header");
+const navLinks = [...$$("header a")];
+const navTargets = navLinks.map((link) => $(link.getAttribute("href"))); // the section each link points to
+let lastActiveNavIndex = -1;
+
+/* Highlight the link of the section being read, and scroll the bar so that link stays visible */
+function highlightNav() {
+  let active = 0;
+  navTargets.forEach((section, i) => {
+    if (section.getBoundingClientRect().top < innerHeight * 0.4) active = i;
   });
-  nav.forEach((a, i) => a.classList.toggle("on", i === k));
-  if (k !== lastK) {
-    lastK = k;
-    const h = $("header");
-    if (h.scrollWidth > h.clientWidth + 1) {
-      const r = nav[k].getBoundingClientRect(),
-        q = h.getBoundingClientRect();
-      h.scrollTo({
-        left: h.scrollLeft + (r.left + r.width / 2) - (q.left + q.width / 2),
+  navLinks.forEach((link, i) => link.classList.toggle("on", i === active));
+
+  if (active !== lastActiveNavIndex) {
+    lastActiveNavIndex = active;
+    // only when the bar is wider than the screen (it scrolls sideways)
+    if (header.scrollWidth > header.clientWidth + 1) {
+      const linkRect = navLinks[active].getBoundingClientRect();
+      const barRect = header.getBoundingClientRect();
+      header.scrollTo({
+        left: header.scrollLeft + (linkRect.left + linkRect.width / 2) - (barRect.left + barRect.width / 2),
         behavior: "smooth",
       });
     }
   }
 }
-addEventListener("scroll", onFrame(act), { passive: true });
-act();
-function fit() {
-  const n = $("header nav");
+addEventListener("scroll", oncePerFrame(highlightNav), { passive: true });
+highlightNav();
+
+/* Desktop: shrink the nav text (down to 9px) until every link fits on one line */
+function fitNavText() {
+  const navEl = $("header nav");
   if (innerWidth < 1000) {
-    n.style.fontSize = n.style.gap = "";
+    navEl.style.fontSize = navEl.style.gap = ""; // small screens: the stylesheet decides
     return;
   }
-  const w = $("header").clientWidth - 48;
-  let f = 15;
-  const set = () => {
-    n.style.fontSize = f + "px";
-    n.style.gap = f * 2.3 + "px";
+  const availableWidth = header.clientWidth - 48;
+  let fontSize = 15;
+  const applySize = () => {
+    navEl.style.fontSize = fontSize + "px";
+    navEl.style.gap = fontSize * 2.3 + "px";
   };
-  set();
-  while (n.offsetWidth > w && f > 9) {
-    f -= 0.5;
-    set();
+  applySize();
+  while (navEl.offsetWidth > availableWidth && fontSize > 9) {
+    fontSize -= 0.5;
+    applySize();
   }
 }
-addEventListener("resize", debounce(fit));
-if (document.fonts) document.fonts.ready.then(fit);
-fit();
+addEventListener("resize", debounce(fitNavText));
+if (document.fonts) document.fonts.ready.then(fitNavText);
+fitNavText();
+
 /* ============================================================
    9. KEEP THE CROP PANEL THE SAME HEIGHT
+   The panel is sized to fit the longest headline and the longest text,
+   so it does not jump when the slides change.
    ============================================================ */
-function lock() {
-  const h = $("#head"),
-    t = $("#txt");
-  h.style.minHeight = t.style.minHeight = "";
-  let a = 0,
-    b = 0;
-  ks.forEach((k) => {
-    h.textContent = P[k].h;
-    t.textContent = P[k].t;
-    a = Math.max(a, h.offsetHeight);
-    b = Math.max(b, t.offsetHeight);
+function lockCropPanelHeight() {
+  const headEl = $("#head");
+  const textEl = $("#txt");
+  headEl.style.minHeight = textEl.style.minHeight = "";
+
+  let tallestHead = 0;
+  let tallestText = 0;
+  provinceNames.forEach((name) => {
+    headEl.textContent = PROVINCES[name].h;
+    textEl.textContent = PROVINCES[name].t;
+    tallestHead = Math.max(tallestHead, headEl.offsetHeight);
+    tallestText = Math.max(tallestText, textEl.offsetHeight);
   });
-  h.style.minHeight = a + "px";
-  t.style.minHeight = b + "px";
-  h.textContent = P[ks[ci]].h;
-  t.textContent = P[ks[ci]].t;
+  headEl.style.minHeight = tallestHead + "px";
+  textEl.style.minHeight = tallestText + "px";
+
+  // put back the text of the slide being shown
+  headEl.textContent = PROVINCES[provinceNames[currentProvinceIndex]].h;
+  textEl.textContent = PROVINCES[provinceNames[currentProvinceIndex]].t;
 }
-lock();
-addEventListener("resize", debounce(lock));
-if (document.fonts) document.fonts.ready.then(lock);
+lockCropPanelHeight();
+addEventListener("resize", debounce(lockCropPanelHeight));
+if (document.fonts) document.fonts.ready.then(lockCropPanelHeight);
+
 /* ============================================================
-   10. ENLARGE A CHART
+   10. ENLARGE A CHART (LIGHTBOX)
+   Clicking a chart opens a copy of it in a larger window.
    ============================================================ */
-const lb = $("#lb");
-function openLb(c) {
-  const s = c.querySelector("svg").cloneNode(true);
-  s.removeAttribute("id");
-  $("#lbt").textContent = c.querySelector("h3").textContent;
-  $("#lbs").replaceChildren(s);
-  lb.hidden = false;
+const lightbox = $("#lb");
+
+function openLightbox(chartEl) {
+  const svgCopy = chartEl.querySelector("svg").cloneNode(true);
+  svgCopy.removeAttribute("id");
+  $("#lbt").textContent = chartEl.querySelector("h3").textContent;
+  $("#lbs").replaceChildren(svgCopy);
+  lightbox.hidden = false;
   $("#lbx").focus();
 }
-function closeLb() {
-  lb.hidden = true;
+
+function closeLightbox() {
+  lightbox.hidden = true;
 }
-document.querySelectorAll(".chart").forEach((c) => {
-  c.tabIndex = 0;
-  c.setAttribute("role", "button");
-  c.setAttribute("aria-label", "Open chart larger");
-  c.onclick = () => openLb(c);
-  c.onkeydown = (e) => {
+
+$$(".chart").forEach((chartEl) => {
+  chartEl.tabIndex = 0;
+  chartEl.setAttribute("role", "button");
+  chartEl.setAttribute("aria-label", "Open chart larger");
+  chartEl.onclick = () => openLightbox(chartEl);
+  chartEl.onkeydown = (e) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
-      openLb(c);
+      openLightbox(chartEl);
     }
   };
 });
-$("#lbx").onclick = closeLb;
-lb.onclick = (e) => {
-  if (e.target === lb) closeLb();
+$("#lbx").onclick = closeLightbox;
+lightbox.onclick = (e) => {
+  if (e.target === lightbox) closeLightbox(); // click on the dark background
 };
 addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeLb();
+  if (e.key === "Escape") closeLightbox();
 });
+
+/* ============================================================
+   11. ILLUSTRATION FRAMES
+   An illustration shows a dashed placeholder box until its picture has loaded.
+   ============================================================ */
 document.addEventListener(
   "load",
   (e) => {
-    const w = e.target.tagName === "IMG" && e.target.closest(".ill");
-    if (w) w.classList.add("ok");
+    const frame = e.target.tagName === "IMG" && e.target.closest(".ill");
+    if (frame) frame.classList.add("ok");
   },
   true,
 );
-document.querySelectorAll(".ill img").forEach((i) => {
-  if (i.complete && i.naturalWidth) i.parentElement.classList.add("ok");
+// pictures that were already loaded before this script ran
+$$(".ill img").forEach((img) => {
+  if (img.complete && img.naturalWidth) img.parentElement.classList.add("ok");
 });
+
 /* ============================================================
-   11. GEOSERVER MAP LAYERS
+   12. GEOSERVER MAP LAYERS (optional, see GEO at the top)
+   Needs the Leaflet library (the two Leaflet lines in index.html).
+   Without it, or with empty GEO layers, everything here does nothing.
    ============================================================ */
-function live(fig, layers) {
-  if (typeof L === "undefined" || !fig || !layers) return null;
-  const d = document.createElement("div");
-  d.className = "lm";
-  fig.appendChild(d);
-  const m = L.map(d, {
+
+/* Adds a live Leaflet map to a box. Returns { map, wms } or null when not used. */
+function addLiveMap(box, layers) {
+  if (typeof L === "undefined" || !box || !layers) return null;
+
+  const mapEl = document.createElement("div");
+  mapEl.className = "lm";
+  box.appendChild(mapEl);
+
+  const map = L.map(mapEl, {
     center: GEO.center,
     zoom: GEO.zoom,
     scrollWheelZoom: false,
     dragging: !L.Browser.mobile,
   });
-  if (GEO.basemap)
-    L.tileLayer(GEO.basemap, { subdomains: "abcd", attribution: "© OpenStreetMap © CARTO" }).addTo(m);
-  const w = L.tileLayer
+  if (GEO.basemap) {
+    L.tileLayer(GEO.basemap, { subdomains: "abcd", attribution: "© OpenStreetMap © CARTO" }).addTo(map);
+  }
+  const wms = L.tileLayer
     .wms(GEO.url, { layers: layers, format: "image/png", transparent: true, version: "1.1.1" })
-    .addTo(m);
-  m.on("click", () => m.scrollWheelZoom.enable());
-  m.on("mouseout", () => m.scrollWheelZoom.disable());
-  fig.classList.add("live");
-  return { m, w };
+    .addTo(map);
+
+  // the mouse wheel zooms only after a click, so it does not hijack page scrolling
+  map.on("click", () => map.scrollWheelZoom.enable());
+  map.on("mouseout", () => map.scrollWheelZoom.disable());
+
+  box.classList.add("live");
+  return { map, wms };
 }
-function setL(o, layers) {
-  if (!o) return;
+
+/* Switches a live map to other layers (or hides it when layers is empty) */
+function setLiveLayer(liveMap, layers) {
+  if (!liveMap) return;
   if (layers) {
-    o.w.setParams({ layers: layers });
-    if (!o.m.hasLayer(o.w)) o.w.addTo(o.m);
-  } else o.m.removeLayer(o.w);
+    liveMap.wms.setParams({ layers: layers });
+    if (!liveMap.map.hasLayer(liveMap.wms)) liveMap.wms.addTo(liveMap.map);
+  } else {
+    liveMap.map.removeLayer(liveMap.wms);
+  }
 }
-function onProv(k) {
-  setL(LM.province, GEO.province[k]);
+
+function updateLiveProvinceLayer(provinceKey) {
+  setLiveLayer(liveMaps.province, GEO.province[provinceKey]);
 }
-function onYear(y) {
-  setL(LM.intensity, GEO.intensity[y]);
+
+function updateLiveYearLayer(year) {
+  setLiveLayer(liveMaps.intensity, GEO.intensity[year]);
 }
-const anyL = (o) => Object.values(o).find(Boolean);
-LM.overview = live($("[data-img=overview]").parentElement, GEO.overview);
-LM.salinity = live($("[data-img=salinity]").parentElement, GEO.salinity);
-LM.province = live($("#pmap").parentElement, anyL(GEO.province));
-LM.intensity = live($("#imap"), anyL(GEO.intensity));
-const mA = live($("[data-img=methaneAwd]").parentElement, GEO.methaneAwd),
-  mC = live($("[data-img=methaneCf]").parentElement, GEO.methaneCf);
-if (mA && mC) {
-  let busy = 0;
+
+const firstFilledLayer = (layersByKey) => Object.values(layersByKey).find(Boolean);
+
+liveMaps.overview = addLiveMap($("[data-img=overview]").parentElement, GEO.overview);
+liveMaps.salinity = addLiveMap($("[data-img=salinity]").parentElement, GEO.salinity);
+liveMaps.province = addLiveMap(provinceMapBox, firstFilledLayer(GEO.province));
+liveMaps.intensity = addLiveMap(intensityMapBox, firstFilledLayer(GEO.intensity));
+
+const methaneAwdLive = addLiveMap($("[data-img=methaneAwd]").parentElement, GEO.methaneAwd);
+const methaneCfLive = addLiveMap($("[data-img=methaneCf]").parentElement, GEO.methaneCf);
+
+/* The two methane maps pan and zoom together */
+if (methaneAwdLive && methaneCfLive) {
+  let syncing = false;
   [
-    [mA, mC],
-    [mC, mA],
-  ].forEach(([s, t]) =>
-    s.m.on("move", () => {
-      if (busy) return;
-      busy = 1;
-      t.m.setView(s.m.getCenter(), s.m.getZoom(), { animate: false });
-      busy = 0;
+    [methaneAwdLive, methaneCfLive],
+    [methaneCfLive, methaneAwdLive],
+  ].forEach(([source, target]) =>
+    source.map.on("move", () => {
+      if (syncing) return; // avoid the two maps triggering each other forever
+      syncing = true;
+      target.map.setView(source.map.getCenter(), source.map.getZoom(), { animate: false });
+      syncing = false;
     }),
   );
 }
-onProv(ks[ci]);
-onYear(stepEls[Math.max(curStep, 0)].dataset.y);
 
-/* Maps stay locked (page scrolls normally) until the viewer clicks / taps them. */
-["[data-img=overview]", "#pmap", "[data-img=salinity]", "#iimg", "#sw"].forEach((sel) => {
-  const box = sel === "#sw" ? $(sel) : $(sel).parentElement,
-    shield = document.createElement("div");
-  shield.className = "map-shield";
-  shield.innerHTML = "<span>Nhấn để tương tác</span>";
-  box.append(shield);
-  shield.addEventListener("click", () => shield.classList.add("off"));
-  box.addEventListener("mouseleave", () => shield.classList.remove("off"));
-  document.addEventListener("pointerdown", (e) => {
-    if (!box.contains(e.target)) shield.classList.remove("off");
-  });
-});
+/* Show the layers of the slide and year that are on screen */
+updateLiveProvinceLayer(provinceNames[currentProvinceIndex]);
+updateLiveYearLayer(stepElements[Math.max(currentStep, 0)].dataset.y);
 
+/* ============================================================
+   13. CLICK-TO-INTERACT COVER FOR MAPS
+   Maps stay locked (so the page scrolls normally) until the viewer clicks or taps them.
+   ============================================================ */
+["[data-img=overview]", "#pmap", "[data-img=salinity]", "[data-img=pctchg]", "#iimg", "#sw"].forEach(
+  (selector) => {
+    const box = selector === "#sw" ? $(selector) : $(selector).parentElement;
+    const shield = document.createElement("div");
+    shield.className = "map-shield";
+    shield.innerHTML = "<span>Click to interact</span>";
+    box.append(shield);
 
-/* Expand / retract buttons for every map */
-document.querySelectorAll(".map-view").forEach((box) => {
-  const make = (cls, label, text) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = cls;
-    b.textContent = text;
-    b.setAttribute("aria-label", label);
-    b.addEventListener("pointerdown", (e) => e.stopPropagation()); // don't move the swipe slider
-    box.append(b);
-    return b;
+    shield.addEventListener("click", () => shield.classList.add("off")); // unlock
+    box.addEventListener("mouseleave", () => shield.classList.remove("off")); // lock again
+    document.addEventListener("pointerdown", (e) => {
+      if (!box.contains(e.target)) shield.classList.remove("off");
+    });
+  },
+);
+
+/* ============================================================
+   14. EXPAND / RETRACT BUTTONS FOR EVERY MAP
+   ============================================================ */
+$$(".map-view").forEach((box) => {
+  const makeButton = (className, label, symbol) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = className;
+    button.textContent = symbol;
+    button.setAttribute("aria-label", label);
+    button.addEventListener("pointerdown", (e) => e.stopPropagation()); // don't move the swipe slider
+    box.append(button);
+    return button;
   };
-  const expand = make("map-expand", "Expand map to full screen", "⤢");
-  const retract = make("map-expand map-retract", "Back to normal size", "✕");
-  expand.onclick = () => (box.requestFullscreen ? box.requestFullscreen() : box.classList.add("is-full"));
-  retract.onclick = () => (document.fullscreenElement ? document.exitFullscreen() : box.classList.remove("is-full"));
+  const expandButton = makeButton("map-expand", "Expand map to full screen", "⤢");
+  const retractButton = makeButton("map-expand map-retract", "Back to normal size", "✕");
+
+  // real full screen where the browser supports it, otherwise a full-window fallback (.is-full)
+  expandButton.onclick = () =>
+    box.requestFullscreen ? box.requestFullscreen() : box.classList.add("is-full");
+  retractButton.onclick = () =>
+    document.fullscreenElement ? document.exitFullscreen() : box.classList.remove("is-full");
 });
 addEventListener("keydown", (e) => {
-  if (e.key === "Escape") document.querySelectorAll(".map-view.is-full").forEach((b) => b.classList.remove("is-full"));
+  if (e.key === "Escape") $$(".map-view.is-full").forEach((box) => box.classList.remove("is-full"));
 });
 
 /* ============================================================
-   SHARE BUTTON: box with QR code, link and "Copy link"
+   15. SHARE BUTTON: box with QR code, link and "Copy link"
    ============================================================ */
-const SHARE_URL = "";   // your website address, e.g. "https://my-site.com/story/"; leave "" to use the address of the page being viewed
-
 (function setupShare() {
   const button = $("#shareBtn");
   const box = $("#shareBox");
   const input = $("#shareLink");
-  const copy = $("#copyLink");
+  const copyButton = $("#copyLink");
   if (!button || !box) return;
 
   input.value = SHARE_URL || location.href.split("#")[0];
@@ -807,20 +1060,67 @@ const SHARE_URL = "";   // your website address, e.g. "https://my-site.com/story
     button.setAttribute("aria-expanded", open);
   };
 
-  button.addEventListener("click", () => setOpen(box.hidden));                 // open or close
-  document.addEventListener("click", (e) => {                                   // click outside closes it
+  // the share button opens or closes the box
+  button.addEventListener("click", () => setOpen(box.hidden));
+  // a click outside the box, or Escape, closes it
+  document.addEventListener("click", (e) => {
     if (!box.hidden && !box.contains(e.target) && !button.contains(e.target)) setOpen(false);
   });
-  addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setOpen(false);
+  });
 
-  copy.addEventListener("click", async () => {
+  copyButton.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(input.value);
-    } catch {                                                                   // older browsers, or a page that is not https
+    } catch {
+      // older browsers, or a page that is not https
       input.select();
       document.execCommand("copy");
     }
-    copy.textContent = "Copied!";
-    setTimeout(() => { copy.textContent = "Copy link"; }, 1600);
+    copyButton.textContent = "Copied!";
+    setTimeout(() => {
+      copyButton.textContent = "Copy link";
+    }, 1600);
   });
+})();
+
+/* ============================================================
+   16. CHANGES IN CULTIVATION PRACTICES: Percent Change / Plant Area Change buttons
+   ============================================================ */
+(function setupChangeTabs() {
+  const buttonGroup = $("#chgTabs");
+  const mapBox = $("#chgmap");
+  const caption = $("#chgcap");
+  const description = $("#chgtext");
+  if (!buttonGroup || !mapBox) return;
+
+  /* Caption and description of each view (the keys match data-view on the buttons) */
+  const VIEWS = {
+    pctchg: {
+      caption: "Percent Change in cultivation practices, 2018–2024",
+      html: "<p>In the Percent Change view, rice cultivation declined across much of the mapped region, although the change appears fairly modest in most communes. The most severe losses are clustered in the central-eastern delta, between and around the main river branches, while gains are concentrated in the northwest, with smaller pockets in the north and near the southern coast. Interestingly, many of the sharpest declines lie well inland of the 2016 salinity line, which suggests that salinity alone is unlikely to explain the shift and that factors such as higher returns from fruit orchards, changes in water management and land-use policy may also have played a part.</p>",
+    },
+    plantareachg: {
+      caption: "Plant Area Change in cultivation practices, 2018–2024",
+      html: "<p>The Plant Area Change view reveals a broadly similar pattern, with concentrated losses in the central-east and a large block of gains in the northwest, but it also shows stronger increases in a few northern and southeastern communes. These differences indicate that our understanding of an individual commune depends partly on how the change in rice cultivation is measured. From a geographical perspective, the northwest (roughly the Long Xuyen Quadrangle) is notable because rice held steady or expanded even in some areas near the coast, possibly thanks to dikes, sluice gates and canals that supply fresh water and limit salt intrusion. In the central-east, by contrast, conversion to perennial fruit trees is a likely explanation for the losses. Such a change is harder to reverse than a switch between annual crops, since orchards take years to mature and can themselves be sensitive to salt.</p>",
+    },
+  };
+
+  function showView(key) {
+    buttonGroup
+      .querySelectorAll("button")
+      .forEach((button) => button.setAttribute("aria-pressed", button.dataset.view === key));
+    mapBox
+      .querySelectorAll("iframe")
+      .forEach((frame) => frame.classList.toggle("chg-on", frame.dataset.img === key));
+    caption.textContent = VIEWS[key].caption;
+    description.innerHTML = VIEWS[key].html;
+  }
+
+  buttonGroup.addEventListener("click", (e) => {
+    const button = e.target.closest("button[data-view]");
+    if (button) showView(button.dataset.view);
+  });
+  showView("pctchg"); // show the first view on load
 })();
