@@ -13,7 +13,8 @@
     - Mobile / tablet adjustments for the sections above
     - Later additions ("StoryMap refinements"): farmer quote, timeline,
       map expand button, click-to-interact cover, share box,
-      Saltwater Intrusion bars, Changes-in-Cultivation map switcher
+      Saltwater Intrusion bars, Changes-in-Cultivation map switcher, 
+      Changes in Cultivation Practices section layout
 
    NOTE: rules are in cascade order; a later rule can override an earlier one
    (for example .chart, .swipe and the mobile @media blocks appear more than
@@ -48,6 +49,9 @@
 html {
   scroll-padding-top: calc(var(--nav-h, 50px) + env(safe-area-inset-top, 0px));
   scroll-behavior: smooth;
+}
+:root {
+  color-scheme: only light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -86,10 +90,6 @@ html {
 }
 * {
   box-sizing: border-box;
-}
-html,
-body {
-  overflow-x: clip;
 }
 body {
   margin: 0;
@@ -752,7 +752,6 @@ footer .addr {
   font-size: 14px;
   line-height: 1.5;
   margin: 0 0 28px;
-  overflow-wrap: anywhere; 
 }
 footer .how {
   text-align: right;
@@ -1164,7 +1163,6 @@ footer .fund {
 }
 .map-view {
   cursor: zoom-in;
-  touch-action: pan-y;
 }
 .map-expand {
   position: absolute;
@@ -1669,10 +1667,84 @@ footer .fund {
   z-index: 4;
 }
 
-/* Let grid columns shrink so wide content can't push the page sideways */
-.about > *,
-.duo > *,
-.two > *,
-footer .in > * {
-  min-width: 0;
+/* ============================================================
+   TOTAL CROP SURFACE INTRO: text, picture, province buttons
+   ============================================================ */
+.crop-about {
+  display: grid;
+  gap: 24px 56px; /* space between rows | between columns */
+  align-items: center;
+  /* phone / tablet: one column, in this order */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "text"
+    "pic"
+    "tabs";
+}
+.crop-text {
+  grid-area: text;
+}
+.crop-pic {
+  grid-area: pic;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+}
+.crop-about .tabs {
+  grid-area: tabs;
+  justify-content: center;
+  margin: 0;
+}
+
+/* desktop: text and buttons on the left, picture on the right */
+@media (min-width: 1000px) {
+  .crop-about {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); /* text | picture */
+    grid-template-areas:
+      "text pic"
+      "tabs pic";
+  }
+  .crop-text {
+    align-self: end;
+  }
+  .crop-about .tabs {
+    align-self: start;
+    justify-content: flex-start;
+  }
+  .crop-pic {
+    max-width: none;
+    margin: 0;
+  }
+}
+
+/* ============================================================
+   CHANGES IN CULTIVATION PRACTICES: text left, map right
+   ============================================================ */
+#changes {
+  max-width: 1060px; /* wider than the default 1060px, like your mockup */
+}
+
+/* phone / tablet: one column (summary, buttons, description, map) */
+.chg-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px 60px; /* row gap | column gap */
+  align-items: start;
+}
+.chg-summary {
+  margin-top: 0;
+}
+.chg-side .tabs {
+  justify-content: flex-start; /* buttons start at the left edge of the text */
+  margin: 20px 0;
+}
+
+/* desktop: narrow text column, wide map column */
+@media (min-width: 1000px) {
+  .chg-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+  #chgmap {
+    aspect-ratio: 4 / 4;
+  }
 }
