@@ -503,7 +503,7 @@ function showProvince(name) {
   // text and counter
   $("#cnt").textContent = currentProvinceIndex + 1 + " / " + provinceNames.length;
   $("#head").textContent = province.h;
-  $("#ct").textContent = province.stack ? "Share of total crop surface" : name;
+  $("#ct").textContent = province.stack ? "Cơ cấu diện tích trồng trọt" : name;
   $("#txt").textContent = province.t;
 
   // map (or the placeholder text while no map link is set)
@@ -517,10 +517,10 @@ function showProvince(name) {
   // chart
   $("#svg").setAttribute(
     "aria-label",
-    province.stack ? "Share of total crop surface by province, 2018 to 2024" : "Crop surface 2018 to 2024",
+    province.stack ? "Cơ cấu diện tích trồng trọt, 2018 - 2024" : "Cơ cấu diện tích 2018 - 2024",
   );
   if (province.stack) {
-    drawStackedAreaChart($("#svg"), YEARS, PROVINCE_SERIES, { bottomPad: 62, unit: "share of total" });
+    drawStackedAreaChart($("#svg"), YEARS, PROVINCE_SERIES, { bottomPad: 62, unit: "% diện tích" });
   } else {
     drawLineChart($("#svg"), YEARS, province.v, {
       min: 0,
@@ -1006,7 +1006,7 @@ updateLiveYearLayer(stepElements[Math.max(currentStep, 0)].dataset.y);
     const box = selector === "#sw" ? $(selector) : $(selector).parentElement;
     const shield = document.createElement("div");
     shield.className = "map-shield";
-    shield.innerHTML = "<span>Click to interact</span>";
+    shield.innerHTML = "<span>Nhấn để tương tác</span>";
     box.append(shield);
 
     shield.addEventListener("click", () => shield.classList.add("off")); // unlock
