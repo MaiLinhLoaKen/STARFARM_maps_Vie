@@ -448,44 +448,44 @@ const PROVINCE_SERIES = [
 const PROVINCES = {
   "All provinces": {
     stack: true,
-    h: "Together, the six provinces lost about 18% of their crop surface by 2023.",
-    t: "Combined crop surface fell from about 36,100 km² in 2018 to 29,600 km² in 2023, then recovered to 32,300 km² in 2024, still about 10% below the starting point. The chart shows each province’s share of that total: An Giang grew from 35% to 38% of the total, while Vĩnh Long (9% to 7%) and Đồng Tháp (18% to 16%) saw their share shrink.",
+    h: "Tính đến năm 2023, tổng diện tích đất canh tác của sáu tỉnh này đã giảm khoảng 18%.",
+    t: "Tổng diện tích đất canh tác giảm từ khoảng 36.100 km² năm 2018 xuống còn 29.600 km² năm 2023, sau đó phục hồi lên 32.300 km² năm 2024, vẫn thấp hơn khoảng 10% so với mức ban đầu. Biểu đồ cho thấy tỷ trọng của mỗi tỉnh trong tổng diện tích đó: An Giang tăng từ 35% lên 38%, trong khi Vĩnh Long (từ 9% lên 7%) và Đồng Tháp (từ 18% xuống 16%) lại chứng kiến ​​tỷ trọng giảm.",
     m: "all",
   },
   "An Giang": {
     v: [12.6, 12.7, 12.3, 12.5, 11.8, 11.4, 12.4],
-    h: "The largest province dipped slightly in 2023 but rebounded almost fully in 2024.",
-    t: "The largest province by crop area, consistently above 12,000 km². It followed the same overall pattern as other provinces, dipping to 11,400 km² in 2023 but achieving a strong rebound, reaching 12,400 km² in 2024, nearly matching pre-decline levels.",
+    h: "Tỉnh lớn nhất có sự sụt giảm nhẹ vào năm 2023 nhưng đã phục hồi gần như hoàn toàn vào năm 2024.",
+    t: "Đây là tỉnh có diện tích trồng trọt lớn nhất, luôn duy trì ở mức trên 12.000 km². Tỉnh này cũng có xu hướng tương tự như các tỉnh khác, giảm xuống còn 11.400 km² vào năm 2023 nhưng đã phục hồi mạnh mẽ, đạt 12.400 km² vào năm 2024, gần bằng mức trước khi suy giảm.",
     m: "angiang",
   },
   "Đồng Tháp": {
     v: [6.4, 6.2, 5.6, 5.7, 5.3, 4.7, 5.0],
-    h: "Declined gradually year over year, ending 2024 still below its 2018 level.",
-    t: "This province experienced a gradual, sustained decline from 6,400 km² in 2018 to 4,700 km² in 2023. Recovery in 2024 brought crop surface to 5,000 km², remaining well below its starting point.",
+    h: "Giảm dần qua từng năm, và đến cuối năm 2024 vẫn thấp hơn mức năm 2018.",
+    t: "Tỉnh này đã trải qua sự suy giảm dần dần và liên tục từ 6.400 km² năm 2018 xuống còn 4.700 km² năm 2023. Sự phục hồi vào năm 2024 đã đưa diện tích đất trồng trọt lên 5.000 km², vẫn thấp hơn nhiều so với mức ban đầu.",
     m: "dongthap",
   },
   "Tây Ninh": {
     v: [4.9, 4.8, 4.8, 4.8, 4.5, 4.1, 4.6],
-    h: "Held flat for years before sliding in 2023, then partially recovering.",
-    t: "Crop surface remained flat at approximately 4,800–4,900 km² for four consecutive years before declining steadily to 4,100 km² in 2023, followed by a recovery to 4,600 km² in 2024.",
+    h: "Duy trì ở mức ổn định trong nhiều năm trước khi giảm mạnh vào năm 2023, sau đó phục hồi một phần.",
+    t: "Diện tích đất canh tác duy trì ổn định ở mức khoảng 4.800–4.900 km² trong bốn năm liên tiếp trước khi giảm dần xuống còn 4.100 km² vào năm 2023, sau đó phục hồi lên 4.600 km² vào năm 2024.",
     m: "tayninh",
   },
   "Vĩnh Long": {
     v: [3.3, 3.3, 2.9, 2.9, 2.4, 2.1, 2.2],
-    h: "Suffered the steepest drop of any province, losing over a third of its cropland by 2023.",
-    t: "This province recorded the steepest decline of all six, falling from 3,300 km² in 2018 to 2,100 km² in 2023, a loss exceeding one-third of its cropland. The 2024 recovery was minimal, reaching only 2,200 km².",
+    h: "Vĩnh Long chịu tổn thất nặng nề nhất, mất hơn một phần ba diện tích đất canh tác vào năm 2023.",
+    t: "Vĩnh Long ghi nhận mức suy giảm mạnh nhất trong số sáu tỉnh, giảm từ 3.300 km² năm 2018 xuống còn 2.100 km² năm 2023, tương đương với mức giảm hơn một phần ba diện tích đất canh tác. Sự phục hồi năm 2024 rất nhỏ, chỉ đạt 2.200 km².",
     m: "vinhlong",
   },
   "Cần Thơ": {
     v: [6.7, 6.7, 6.5, 6.6, 6.1, 5.5, 5.9],
-    h: "Stable until 2021, then declined and only partly rebounded by 2024.",
-    t: "Crop surface remained relatively stable at 6,500–6,700 km² through 2021, followed by two consecutive years of decline to 5,500 km² in 2023, with a partial recovery to 5,900 km² in 2024.",
+    h: "Ổn định cho đến năm 2021, sau đó suy giảm và chỉ phục hồi một phần vào năm 2024.",
+    t: "Diện tích đất canh tác duy trì tương đối ổn định ở mức 6.500–6.700 km² cho đến năm 2021, sau đó giảm liên tiếp trong hai năm xuống còn 5.500 km² vào năm 2023, rồi phục hồi một phần lên 5.900 km² vào năm 2024.",
     m: "cantho",
   },
   "Cà Mau": {
     v: [2.2, 2.2, 2.2, 2.2, 2.1, 1.8, 2.1],
-    h: "The smallest province by crop area dipped to 1,800 km² in 2023 and hasn’t fully recovered.",
-    t: "The smallest province by crop area. Cropland remained steady near 2,200 km² through 2021, declined to a low of 1,800 km² in 2023, and recovered only partially to 2,100 km² in 2024 yet still below its 2018 baseline.",
+    h: "Cà Mau có diện tích trồng trọt nhỏ nhất đã giảm xuống còn 1.800 km² vào năm 2023 và vẫn chưa phục hồi hoàn toàn.",
+    t: "Cà Mau có diện tích canh tác nhỏ nhất. Diện tích đất canh tác duy trì ổn định ở mức khoảng 2.200 km² trong suốt năm 2021, giảm xuống mức thấp nhất là 1.800 km² vào năm 2023, và chỉ phục hồi một phần lên 2.100 km² vào năm 2024 nhưng vẫn thấp hơn so với mức cơ sở năm 2018.",
     m: "camau",
   },
 };
@@ -566,38 +566,38 @@ showProvince(provinceNames[0]);
 const INTENSITY_STEPS = [
   [
     2018,
-    "Major farming provinces show intense, near-uniform dark-green cropping.",
-    "This baseline year shows core farming provinces: An Giang, Đồng Tháp, Cần Thơ, and Vĩnh Long in dark green, indicating land cultivated 2–3 times per year. Cà Mau, in the south, appears pale, reflecting its predominantly coast-based landscape rather than cropland.",
+    "Các tỉnh nông nghiệp trọng điểm cho thấy hiện tượng canh tác trên diện tích lớn, với màu xanh đậm gần như đồng đều.",
+    "Năm cơ sở này thể hiện các tỉnh nông nghiệp trọng điểm: An Giang, Đồng Tháp, Cần Thơ và Vĩnh Long được tô màu xanh đậm, cho thấy diện tích đất canh tác 2-3 lần/năm. Cà Mau ở phía nam có màu nhạt hơn, phản ánh cảnh quan chủ yếu là ven biển chứ không phải đất trồng trọt.",
   ],
   [
     2019,
-    "Nearly unchanged from 2018.",
-    "Conditions are nearly identical to 2018, with no significant change observed.",
+    "Hầu như không thay đổi so với năm 2018.",
+    "Tình hình gần như tương tự năm 2018, không có thay đổi đáng kể nào được ghi nhận.",
   ],
   [
     2020,
-    "Light-green patches begin appearing, mainly in southern Cần Thơ.",
-    "The first signs of change emerge, with small light-green patches appearing, particularly in southern Cần Thơ. While minor, the map is no longer uniform.",
+    "Những mảng màu xanh nhạt bắt đầu xuất hiện, chủ yếu ở phía nam Cần Thơ.",
+    "Những dấu hiệu thay đổi đầu tiên bắt đầu xuất hiện, với những mảng màu xanh nhạt nhỏ, đặc biệt là ở phía nam Cần Thơ. Tuy nhỏ, nhưng bản đồ giờ đây không còn đồng nhất nữa.",
   ],
   [
     2021,
-    "Still mostly intense, but 2020’s patchiness persists.",
-    "The delta remains predominantly dark green, though the patches identified in 2020 persist. Farming intensity remains high overall, but distribution is less even than in prior years.",
+    "Nhìn chung vẫn khá sôi động, nhưng sự không đồng đều của năm 2020 vẫn tiếp diễn.",
+    "Vùng châu thổ vẫn chủ yếu có màu xanh đậm, mặc dù các mảng màu được xác định vào năm 2020 vẫn còn tồn tại. Cường độ canh tác nhìn chung vẫn cao, nhưng sự phân bố không đồng đều như những năm trước.",
   ],
   [
     2022,
-    "Pale patches spread further through Cần Thơ and Cà Mau.",
-    "A more pronounced shift is evident. Pale patches spread through southern Cần Thơ and around Cà Mau. An Giang and Đồng Tháp retain their dark-green intensity, but the overall map now appears speckled.",
+    "Các mảng màu nhạt lan rộng hơn nữa ở Cần Thơ và Cà Mau.",
+    "Một sự thay đổi rõ rệt hơn đang hiện hữu. Những mảng màu nhạt lan rộng khắp phía nam Cần Thơ và xung quanh Cà Mau. An Giang và Đồng Tháp vẫn giữ được màu xanh đậm, nhưng toàn bộ bản đồ giờ đây trông lốm đốm.",
   ],
   [
     2023,
-    "Patchiness deepens and spreads toward Vĩnh Long and the coast.",
-    "Patchiness intensifies further, with more communes lightening in color, particularly near Vĩnh Long and along the coast. Pockets of high-intensity farming remain, indicating an uneven pattern of decline.",
+    "Tình trạng phân bố không đồng đều ngày càng trầm trọng và lan rộng về phía Vĩnh Long và bờ biển.",
+    "Hiện tượng phân bố không đồng đều càng trở nên trầm trọng hơn, với nhiều xã có màu sắc nhạt dần, đặc biệt là gần Vĩnh Long và dọc bờ biển. Vẫn còn những khu vực canh tác thâm canh, cho thấy mô hình suy giảm không đồng đều.",
   ],
   [
     2024,
-    "The delta looks visibly less intensively farmed than in 2018, despite pockets of strong farming remaining.",
-    "High- and low-intensity farming now coexist across the delta. An Giang and Đồng Tháp continue to farm intensively, but pale patches are common elsewhere. Compared to 2018, the delta is visibly less green overall.",
+    "Vùng châu thổ trông có vẻ ít được canh tác thâm canh hơn so với năm 2018, mặc dù vẫn còn những khu vực canh tác mạnh.",
+    "Canh tác thâm canh và thâm canh hiện cùng tồn tại trên khắp đồng bằng. An Giang và Đồng Tháp vẫn tiếp tục canh tác thâm canh, nhưng những mảng đất bạc màu xuất hiện nhiều ở những nơi khác. So với năm 2018, nhìn chung đồng bằng ít xanh hơn hẳn.",
   ],
 ];
 
@@ -1100,11 +1100,11 @@ addEventListener("keydown", (e) => {
   const VIEWS = {
     pctchg: {
       caption: "Percent Change in cultivation practices, 2018–2024",
-      html: `<p><span class="kick">This map shows how much rice farming rose or fell compared with each commune’s own level in 2018. It helps you see which communes changed most for their size. A small commune can show a strong colour even if the area involved is modest. Most communes saw a fairly modest decline. The heaviest falls are in the central-east, around the main river branches, while gains are mostly in the northwest, with smaller pockets in the north and near the southern coast.</span></p>`,
+      html: `<p><span class="kick">Bản đồ này cho thấy sản lượng lúa trồng đã tăng hay giảm như thế nào so với mức của từng xã vào năm 2018. Nó giúp bạn thấy được xã nào có sự thay đổi lớn nhất so với quy mô dân số. Một xã nhỏ vẫn có thể hiển thị màu sắc đậm ngay cả khi diện tích canh tác khiêm tốn. Hầu hết các xã đều ghi nhận mức giảm khá khiêm tốn. Mức giảm mạnh nhất tập trung ở khu vực trung đông, xung quanh các nhánh sông chính, trong khi mức tăng chủ yếu ở khu vực tây bắc, với một số khu vực nhỏ hơn ở phía bắc và gần bờ biển phía nam.</span></p>`,
     },
     plantareachg: {
       caption: "Plant Area Change in cultivation practices, 2018–2024",
-      html: `<p><span class="kick">This map looks at how much planted rice area each commune gained or lost. It helps you see where the changes matter most for the total amount of rice land. The broad pattern is similar, with losses concentrated in the central-east and a large block of gains in the northwest. It also shows stronger increases in a few northern and southeastern communes.</span></p>`,
+      html: `<p><span class="kick">Bản đồ này thể hiện diện tích trồng lúa mà mỗi xã tăng hoặc giảm. Nó giúp bạn thấy được những thay đổi nào có tác động lớn nhất đến tổng diện tích đất trồng lúa. Nhìn chung, xu hướng tương tự, với diện tích giảm tập trung ở khu vực trung-đông và một vùng lớn diện tích tăng ở phía tây bắc. Bản đồ cũng cho thấy sự gia tăng mạnh hơn ở một vài xã phía bắc và đông nam.</span></p>`,
     },
   };
 
