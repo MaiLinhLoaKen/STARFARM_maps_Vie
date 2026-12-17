@@ -117,7 +117,7 @@ const CONFIG = {
     },
     {
       name: 'Roads',
-      url: '/STARFARM_maps_Vie/WebGIS_Methane_Data/DuongBo.geojson',
+      url: '/STARFARM_maps_Vie/WebGIS_SWI_Data/DuongBo.geojson',
       group: 'Chú giải',
       legend: false,                                 // no legend box for this layer
       minZoom: 10,                                 // hide when zoomed out further than this
@@ -163,7 +163,7 @@ const CONFIG = {
       url: '/STARFARM_maps_Vie/WebGIS_SWI_Data/IntrudedDifference.geojson',
       group: 'Chú giải',                        
       style: { 
-        fill: '#e31a1ddc', fillOp: 0.4, stroke: '#e31a1c', weight: 1,
+        fill: '#e31a1d8f', fillOp: 0.4, stroke: '#e31a1c', weight: 1,
         pattern: { type: 'dots', dir: '/', size: 5, width: 2.5, base: 0.15 } 
       },
       label: 'NAME_2',
