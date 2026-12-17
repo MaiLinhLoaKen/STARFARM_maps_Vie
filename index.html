@@ -330,15 +330,17 @@
         <!-- LEFT COLUMN: summary, buttons, description -->
         <div class="chg-side">
           <p class="chg-summary">
-            <span class="kick"><span style="color: #4881b5">MOST COMMUNES SAW A MODEST DECLINE</span>. The heaviest losses are in the central-east, around the main river branches. 
-        Gains are mostly in the northwest, where dikes, sluice gates and canals may help keep salt water out.
-        A shift to fruit orchards is one likely reasons, and water management and land-use policy may also play a part. </span>
+            <span class="kick"><span style="color: #4881b5">HẦU HẾT CÁC XÃ/PHƯỜNG ĐỀU GIẢM NHẸ</span>. 
+              Thiệt hại nặng nề nhất tập trung ở khu vực phía đông, xung quanh các nhánh sông chính. Sự gia tăng 
+              chủ yếu ở khu vực tây bắc, nơi các đê điều, cửa cống và kênh đào có thể giúp ngăn chặn nước mặn xâm nhập. 
+              Việc chuyển sang trồng cây ăn quả là một trong những nguyên nhân, và chính sách quản lý nguồn nước 
+              và sử dụng đất cũng có thể đóng một vai trò nhất định.
           </p>
 
           <div class="tabs" id="chgTabs" role="group" aria-label="Change map">
             <button type="button" data-view="pctchg" aria-pressed="true">Percent Change</button>
             <button type="button" data-view="plantareachg" aria-pressed="false">
-              Plant Area Change
+              Thay đổi trong phương thức canh tác
             </button>
           </div>
 
@@ -359,28 +361,31 @@
             </iframe>
             <iframe data-img="plantareachg" title="Plant Area Change map" loading="lazy"></iframe>
           </div>
-          <figcaption id="chgcap">Percent Change in cultivation practices, 2018–2024</figcaption>        
+          <figcaption id="chgcap">Thay đổi trong thực tiễn canh tác, 2018–2024</figcaption>        
       </figure>
       </div>
     </section>
     <!-- METHANE EMISSION -->
     <section id="methane" class="rule-top">
       <!--<hr class="rule" />-->
-      <h2>Methane Emission</h2>
+      <h2>Phát thải khí mêtan</h2>
       <div class="duo r">
         <div>
           <p>
-            <span style="color: #4881b5">THE KEY DISTINCTION</span> for emission estimation lies in whether fields are continuously flooded or experience one or more 
-            drainage episodes during the growing season, which serves as an indicator of alternate wetting and drying practices.
+            <span style="color: #4881b5">ĐIỂM KHÁC BIỆT CHÍNH ĐỂ ƯỚC TÍNH LƯỢNG KHÍ PHÁT THẢI</span> nằm ở việc liệu các cánh đồng có bị 
+            ngập nước liên tục hay trải qua một hoặc nhiều giai đoạn thoát nước trong suốt mùa vụ hay không, điều này đóng vai trò như 
+            một chỉ báo về các phương pháp làm ngập - khô xen kẽ.
           </p>
           <p>  
-            <span style="color: #4881b5">TRADITIONALLY, RICE FIELDS ARE USUALLY KEPT FLOODED</span> for most of the growing season, called the Continuous Flooding (CF) method. 
-            That flooding is good for rice, but underwater soil produces methane, a greenhouse gas.
-            But with Alternate Wetting and Drying (AWD), fields are allowed to partly dry between waterings.
+            <span style="color: #4881b5">THEO PHƯƠNG THỨC TRUYỀN THỐNG, RUỘNG LÚA THƯỜNG ĐƯỢC ĐỂ NGẬP NƯỚC TRONG HẦU HẾT MÙA VỤ</span>, 
+            được gọi là phương pháp ngập nước liên tục (Continuous Flooding - CF). Việc ngập nước tốt cho cây lúa, nhưng đất ngập nước sẽ 
+            tạo ra khí metan, một loại khí nhà kính. Nhưng với phương pháp tưới luân phiên (Alternate Wetting and Drying - AWD), ruộng được 
+            phơi khô một phần giữa các lần tưới.
           </p>
           <p>
-            <span style="color: #4881b5">MOVING FROM NO AWD TO FULL AWD CAN HALF METHANE EMISSIONS</span>, from about 1.6 million to 800,000 tonnes. 
-            The clearest change on the map is in An Giang, where a major emissions hotspot fades.
+            <span style="color: #4881b5">VIỆC CHUYỂN TỪ CANH TÁC NGẬP - KHÔ XEN KẼ MỘT PHẦN SANG TOÀN PHẦN</span> 
+              có thể giảm một nửa lượng khí thải metan, từ khoảng 1,6 triệu tấn xuống còn 800.000 tấn. Sự thay đổi 
+              rõ rệt nhất trên bản đồ là ở An Giang, nơi điểm nóng phát thải lớn đã giảm đi.
           </p>
         </div>
         <div class="ill" data-label="Illustration: tractor (assets/tractor.png)" style="--ar: 1.15">
@@ -389,32 +394,31 @@
       </div>
       <div class="two">
         <div class="chart">
-          <h3>Total Emission</h3>
+          <h3>Tổng lượng phát thải</h3>
           <svg id="m1" viewBox="0 0 400 330" width="100%"></svg>
         </div>
         <div class="chart">
-          <h3>Emission per hectare</h3>
+          <h3>Mật độ phát thải</h3>
           <svg id="m2" viewBox="0 0 400 330" width="100%"></svg>
         </div>
       </div>
       <figcaption>
-        Total emission (tons) and emission per hectare (kg/ha) across 11 scenarios 
-        from Continuous Flooding to Alternate Wetting and Drying
+        Tổng lượng phát thải (tấn) và mật độ phát thải (kg/ha) của 11 kịch bản phát thải 
+        của ngập liên tục và ngập - khô xen kẽ
       </figcaption>
       <div class="two" style="margin-top: 20px">
         <div>
-          <h3>100% Continuous Flooding (0% AWD)</h3>
+          <h3>100% ngập nước liên tục (0% AWD)</h3>
           <p>
-            A “worst case” scenario for methane. Every field
-            keeps the traditional flooding, producing the highest emissions, with a
-            dark red hot spot over An Giang.
+            Đây là kịch bản "tệ nhất" đối với khí mêtan. Tất cả các cánh đồng đều duy trì phương pháp ngập nước truyền thống, 
+            tạo ra lượng khí thải cao nhất, với điểm nóng màu đỏ đậm ở An Giang.
           </p>
         </div>
         <div style="text-align: right">
-          <h3>100% Alternate Wetting and Drying</h3>
+          <h3>100% ngập - khô xen kẽ</h3>
           <p>
-            A “best case” scenario, where every field switches to the water-saving AWD method. 
-            The An Giang hot spot disappears, replaced by cooler, lighter colors across almost the whole delta.
+            Kịch bản "tốt nhất" là khi mọi cánh đồng đều chuyển sang phương pháp tưới ngập - khô xen kẽ, tiết kiệm nước. Vùng nóng An Giang 
+            biến mất, màu sắc nhạt hơn trên hầu hết toàn bộ đồng bằng.
           </p>
         </div>
       </div>
@@ -454,16 +458,16 @@
       <div class="duo r">
         <div>
           <p>
-            <span style="color: #4881b5">THE MAPS AND FIGURES SHOW THAT FARMING IN THE MEKONG DELTA CHANGED CONSIDERABLY </span>between 2018 and 2024, 
-            although not every province or commune experienced that change in the same way. Across the six provinces, crop surface 
-            fell to its lowest point in 2023 and then recovered in 2024, but the recovery was not enough to bring the total back to 
-            where it had been in 2018.
+            <span style="color: #4881b5">BẢN ĐỒ VÀ SỐ LIỆU CHO THẤY NÔNG NGHIỆP Ở ĐỒNG BẰNG SÔNG CỬU LONG ĐÃ THAY ĐỔI ĐÁNG KỂ</span> từ năm 2018 
+              đến năm 2024, mặc dù không đồng nhất giữa các tỉnh, xã. Trên khắp sáu tỉnh, diện tích canh tác giảm xuống mức thấp nhất vào năm 2023 
+              và sau đó phục hồi vào năm 2024, nhưng sự phục hồi này vẫn chưa đủ để đưa tổng diện tích trở lại mức của năm 2018.
           </p>
           <p>
-            <span style="color: #4881b5">SALT WATER IS AN IMPORTANT PART OF THE STORY</span>, especially for communities near the coast, but it cannot explain every change. 
-            While some farmers in salty areas have turned from rice to shrimp or coconut, others further inland have planted fruit orchards, 
-            which shows that farming decisions are shaped by local conditions and opportunities as well as by risk. For commune leaders, the 
-            salinity maps offer a useful starting point for identifying which areas may need to prepare before conditions become more difficult.
+            <span style="color: #4881b5">NƯỚC MẶN LÀ MỘT PHẦN QUAN TRỌNG CỦA BỨC TRANH ĐỒNG BẰNG SÔNG CỬU LONG</span>, đặc biệt đối với cáC xã ven biển, nhưng nó 
+              không thể giải thích mọi sự thay đổi. Trong khi một số nông dân ở vùng nhiễm mặn đã chuyển từ trồng lúa sang nuôi tôm hoặc trồng dừa, 
+              những người khác ở sâu trong đất liền lại trồng cây ăn quả, điều này cho thấy các quyết định trong canh tác bị ảnh hưởng bởi điều kiện 
+              và cơ hội địa phương cũng như rủi ro. Đối với các lãnh đạo xã, bản đồ độ mặn cung cấp một điểm khởi đầu hữu ích để xác định những khu vực 
+              nào cần chuẩn bị trước khi điều kiện trở nên khó khăn hơn.
           </p>
         </div>
         <div
