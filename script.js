@@ -446,7 +446,7 @@ const PROVINCE_SERIES = [
      h      headline;  t: text under it
      m      key of the map in IMG.province / GEO.province */
 const PROVINCES = {
-  "All provinces": {
+  "Cả vùng": {
     stack: true,
     h: "Tính đến năm 2023, tổng diện tích đất canh tác của sáu tỉnh này đã giảm khoảng 18%.",
     t: "Tổng diện tích đất canh tác giảm từ khoảng 36.100 km² năm 2018 xuống còn 29.600 km² năm 2023, sau đó phục hồi lên 32.300 km² năm 2024, vẫn thấp hơn khoảng 10% so với mức ban đầu. Biểu đồ cho thấy tỷ trọng của mỗi tỉnh trong tổng diện tích đó: An Giang tăng từ 35% lên 38%, trong khi Vĩnh Long (từ 9% lên 7%) và Đồng Tháp (từ 18% xuống 16%) lại chứng kiến ​​tỷ trọng giảm.",
@@ -696,7 +696,7 @@ drawLineChart($("#m1"), awdLabels, [1596, 1516, 1436, 1357, 1277, 1197, 1117, 10
   ticks: 6,
   bottomPad: 70,
   rotateLabels: true,
-  unit: "ton",
+  unit: "tấn",
   color: "var(--line)",
   formatTick: (v) => (v < 1000 ? v + "K" : (v / 1000).toFixed(1).replace(".0", "") + "M"),
   formatValue: (v) => (v >= 1000 ? Math.round(v / 100) / 10 + "M" : v + "K"),

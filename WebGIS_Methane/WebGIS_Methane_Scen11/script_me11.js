@@ -104,13 +104,13 @@ const CONFIG = {
       popup: {                                                    // <<< EDIT: property name in your file : label shown to viewers
         tenXa: 'Xã/Phường',
         tenTinh: 'Tỉnh/Thành phố',
-        ME_ton: 'Phát thải khí metan 0% AWD',
-        ME_ton_2: 'Phát thải khí metan 100% AWD'
+        ME_ton: 'Phát thải khí mêtan 0% AWD',
+        ME_ton_2: 'Phát thải khí mêtan 100% AWD'
       },
       highlight: { fill: '#8ceb99c3', fillOp: 0.45, stroke: '#68be74c3', weight: 2 }   // colour of the selected commune
     },
     {
-      name: 'Phát thải khí metan (tấn)',
+      name: 'Phát thải khí mêtan (tấn)',
       tiles: '/STARFARM_maps_Vie/WebGIS_Methane_Data/WebGIS_Methane_Data_Tile11/{z}/{x}/{y}.png',     // <<< your XYZ tiles folder
       maxNativeZoom: 14,                          // the Maximum zoom you chose in QGIS
       legendRamp: { ramp: 'Methane', low: 'Low', high: 'High' },
