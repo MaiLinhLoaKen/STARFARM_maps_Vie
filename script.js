@@ -1099,11 +1099,11 @@ addEventListener("keydown", (e) => {
   /* Caption and description of each view (the keys match data-view on the buttons) */
   const VIEWS = {
     pctchg: {
-      caption: "Percent Change in cultivation practices, 2018–2024",
+      caption: "Phần trăm thay đổi trong phương pháp canh tác, 2018–2024",
       html: `<p><span class="kick">Bản đồ này cho thấy sản lượng lúa trồng đã tăng hay giảm như thế nào so với mức của từng xã vào năm 2018. Nó giúp bạn thấy được xã nào có sự thay đổi lớn nhất so với quy mô dân số. Một xã nhỏ vẫn có thể hiển thị màu sắc đậm ngay cả khi diện tích canh tác khiêm tốn. Hầu hết các xã đều ghi nhận mức giảm khá khiêm tốn. Mức giảm mạnh nhất tập trung ở khu vực trung đông, xung quanh các nhánh sông chính, trong khi mức tăng chủ yếu ở khu vực tây bắc, với một số khu vực nhỏ hơn ở phía bắc và gần bờ biển phía nam.</span></p>`,
     },
     plantareachg: {
-      caption: "Plant Area Change in cultivation practices, 2018–2024",
+      caption: "Thay đổi diện tích trồng trọt và phương pháp canh tác, 2018–2024",
       html: `<p><span class="kick">Bản đồ này thể hiện diện tích trồng lúa mà mỗi xã tăng hoặc giảm. Nó giúp bạn thấy được những thay đổi nào có tác động lớn nhất đến tổng diện tích đất trồng lúa. Nhìn chung, xu hướng tương tự, với diện tích giảm tập trung ở khu vực trung-đông và một vùng lớn diện tích tăng ở phía tây bắc. Bản đồ cũng cho thấy sự gia tăng mạnh hơn ở một vài xã phía bắc và đông nam.</span></p>`,
     },
   };
