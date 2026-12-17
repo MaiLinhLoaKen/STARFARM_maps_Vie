@@ -194,11 +194,11 @@ h2 {
 }
 .card h1 {
   font-family: "Tahoma", "Rockwell", "Roboto Slab", Georgia, serif;
-  font-size: clamp(36px, 6.5vw, 69px);
+  font-size: clamp(36px, 6.5vw, 67px);
   margin: 0 0 16px;
 }
 .card p {
-  font-size: clamp(18px, 2.6vw, 30px);
+  font-size: clamp(18px, 2.6vw, 25px);
   margin: 0;
 }
 .card small {
