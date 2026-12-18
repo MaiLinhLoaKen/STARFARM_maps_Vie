@@ -163,7 +163,7 @@ const CONFIG = {
       url: '/STARFARM_maps_Vie/WebGIS_SWI_Data/IntrudedDifference.geojson',
       group: 'Chú giải',                        
       style: { 
-        fill: '#9b9b9b8f', fillOp: 0.4, stroke: '#e31a1c', weight: 1,
+        fill: '#d63526b1', fillOp: 0.4, stroke: '#e31a1c', weight: 1,
         pattern: { type: 'dots', dir: '/', size: 5, width: 2.5, base: 0.15 } 
       },
       label: 'NAME_2',
@@ -173,7 +173,7 @@ const CONFIG = {
       name: '',
       tiles: '/STARFARM_maps_Vie/WebGIS_SWI_Data/Rice_lost_predict_Tile/{z}/{x}/{y}.png',
       maxNativeZoom: 14,            // the Maximum zoom you chose in QGIS; closer zoom enlarges the tiles
-      legend: [{ color: '#f37b4c', label: 'Diện tích lúa bị ảnh hưởng dự báo năm 2040' }],
+      legend: [{ color: '#929292', label: 'Diện tích lúa bị ảnh hưởng dự báo năm 2040' }],
       style: { opacity: 0.9 }
     },
     {
