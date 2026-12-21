@@ -130,7 +130,7 @@ const CONFIG = {
       legend: false,                                 // no legend box for this layer
       style: { fill: '#00000000', fillOp: 0.4, stroke: '#00000016', weight: 1 },
       label: 'NAME_2',
-      popup: { tenXa: 'Commune Name', tenTinh: 'Province Name', Pct_Salt: 'Saltwater intrusion in 2016 (%)', Pct_2040: 'Saltwater intrusion in 2040 (%)' },   // property name : label shown
+      popup: { tenXa: 'Xã/Phường', tenTinh: 'Tỉnh/Thành phố', Pct_Salt: 'Diện tích XNM 2016 (%)', Pct_2040: 'Diện tích XNM 2040 (%)' },   // property name : label shown
       highlight: { fill: '#8ceb99c3', fillOp: 0.45, stroke: '#68be74c3', weight: 2 }   // colours of the selected commune
     },
     {

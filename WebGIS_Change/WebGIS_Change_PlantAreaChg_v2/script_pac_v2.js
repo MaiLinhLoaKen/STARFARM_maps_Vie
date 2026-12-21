@@ -95,16 +95,16 @@ const CONFIG = {
       style: { stroke: '#e31a1d33', weight: 1 }
     },
         {
-      name: '2016 Observed Isoline',
+      name: 'Đường đẳng độ mặn 2016',
       url: '/STARFARM_maps_Vie/WebGIS_Change_Data/WebGIS_Change_Data_PlantAreaChg/ObservedIsoline.geojson',
-      group: 'Legend',
+      group: 'Chú giải',
       minZoom: 10,                                 // hide when zoomed out further than this
       style: { stroke: '#ff7f00', weight: 1.75 }
     },
     {
-      name: '2040 Predicted Worst case Isoline',
+      name: 'Đường đẳng độ mặn 2040 được dự báo',
       url: '/STARFARM_maps_Vie/WebGIS_Change_Data/WebGIS_Change_Data_PlantAreaChg/WorstcaseIsoline.geojson',
-      group: 'Legend',
+      group: 'Chú giải',
       minZoom: 10,                                 // hide when zoomed out further than this
       style: { stroke: '#e31a1c', weight: 1.75 }
     },
@@ -115,7 +115,7 @@ const CONFIG = {
       style: { gradField: 'PCT_CHG', fill: '#e6e6e600', fillOp: 0.85, stroke: '#00000011', weight: 1,
         stops: [[-100,'#d73027'], [-80,'#e54d35'], [-60,'#fa8a55'], [-40,'#fdc27f'], [-20,'#fee2b9'],
                 [-5,'#fdf0da'], [0,'#dde6c6'], [10,'#7db66c'], [20,'#469a35']] },
-      popup: { tenXa: 'Commune', tenTinh: 'Province', Plantareachg: 'Plant Area Change (%)' },
+      popup: { tenXa: 'Xã/Phường', tenTinh: 'Tỉnh/Thành phố', Plantareachg: 'Plant Area Change (%)' },
       highlight: { gradField: null, fill: '#fe85fec3', fillOp: 0.45, stroke: '#fe85fee0', weight: 2 }
     },
     {

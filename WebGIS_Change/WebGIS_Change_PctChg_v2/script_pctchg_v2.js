@@ -115,7 +115,7 @@ const CONFIG = {
       style: { gradField: 'PCT_CHG', fill: '#e6e6e600', fillOp: 0.85, stroke: '#00000011', weight: 1,
         stops: [[-100,'#d73027'], [-80,'#e54d35'], [-60,'#fa8a55'], [-40,'#fdc27f'], [-20,'#fee2b9'],
                 [-5,'#fdf0da'], [0,'#dde6c6'], [10,'#7db66c'], [20,'#469a35']] },
-      popup: { tenXa: 'Commune', tenTinh: 'Province', _pctchgmean: 'Percent Change (%)' },
+      popup: { tenXa: 'Xã/Phường', tenTinh: 'Tỉnh/Thành phố', _pctchgmean: 'Percent Change (%)' },
       highlight: { gradField: null, fill: '#fe85fec3', fillOp: 0.45, stroke: '#fe85fee0', weight: 2 }
     },
     {
