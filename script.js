@@ -449,44 +449,44 @@ const PROVINCE_SERIES = [
 const PROVINCES = {
   "Cả vùng": {
     stack: true,
-    h: "Tính đến năm 2023, tổng diện tích đất canh tác của sáu tỉnh này đã giảm khoảng 18%.",
-    t: "Tổng diện tích đất canh tác giảm từ khoảng 36.100 km² năm 2018 xuống còn 29.600 km² năm 2023, sau đó phục hồi lên 32.300 km² năm 2024, vẫn thấp hơn khoảng 10% so với mức ban đầu. Biểu đồ cho thấy tỷ trọng của mỗi tỉnh trong tổng diện tích đó: An Giang tăng từ 35% lên 38%, trong khi Vĩnh Long (từ 9% lên 7%) và Đồng Tháp (từ 18% xuống 16%) lại chứng kiến ​​tỷ trọng giảm.",
+    h: "Tính đến năm 2023, diện tích cây trồng ở cả sáu tỉnh đã giảm tổng 18%",
+    t: "Tổng diện tích gieo trồng giảm từ khoảng 36.100 km²  năm 2018, xuống 29.600 km² năm 2023, sau đó phục hồi 32.300 km² vào năm 2024 -, vẫn thấp hơn khoảng 10% so với mức ban đầu. Biểu đồ thể hiện tỷ trọng của từng tỉnh trong tổng diện tích: tỷ trọng của An Giang tăng từ 35% lên 38%, trong khi Vĩnh Long (từ 9% xuống 7%) và Đồng Tháp (từ 18% xuống 16%) giảm.",
     m: "all",
   },
   "An Giang": {
     v: [12.6, 12.7, 12.3, 12.5, 11.8, 11.4, 12.4],
-    h: "Tỉnh lớn nhất có sự sụt giảm nhẹ vào năm 2023 nhưng đã phục hồi gần như hoàn toàn vào năm 2024.",
-    t: "Đây là tỉnh có diện tích trồng trọt lớn nhất, luôn duy trì ở mức trên 12.000 km². Tỉnh này cũng có xu hướng tương tự như các tỉnh khác, giảm xuống còn 11.400 km² vào năm 2023 nhưng đã phục hồi mạnh mẽ, đạt 12.400 km² vào năm 2024, gần bằng mức trước khi suy giảm.",
+    h: "Diện tích gieo trồng giảm nhẹ vào năm 2023 nhưng đã phục hồi gần như hoàn toàn trong năm 2024.",
+    t: "Đây là tỉnh có diện tích gieo trồng lớn nhất, hầu hết các năm đều trên 12.000 km². An Giang có cùng xu hướng chung với các tỉnh khác: giảm xuống 11.400 km² vào năm 2023, sau đó phục hồi mạnh lên 12.400 km² vào năm 2024, gần bằng mức trước khi suy giảm.",
     m: "angiang",
   },
   "Đồng Tháp": {
     v: [6.4, 6.2, 5.6, 5.7, 5.3, 4.7, 5.0],
-    h: "Giảm dần qua từng năm, và đến cuối năm 2024 vẫn thấp hơn mức năm 2018.",
-    t: "Tỉnh này đã trải qua sự suy giảm dần dần và liên tục từ 6.400 km² năm 2018 xuống còn 4.700 km² năm 2023. Sự phục hồi vào năm 2024 đã đưa diện tích đất trồng trọt lên 5.000 km², vẫn thấp hơn nhiều so với mức ban đầu.",
+    h: "Giảm dần qua từng năm. Đến cuối năm 2024, diện tích canh tác có tăng trở lại nhưng vẫn thấp hơn mức năm 2018.",
+    t: "Diện tích gieo trồng của tỉnh giảm dần và liên tục, từ 6.400 km² năm 2018 xuống 4.700 km² năm 2023. Năm 2024, diện tích phục hồi lên 5.000 km², nhưng vẫn thấp hơn nhiều so với mức ban đầu.",
     m: "dongthap",
   },
   "Tây Ninh": {
     v: [4.9, 4.8, 4.8, 4.8, 4.5, 4.1, 4.6],
-    h: "Duy trì ở mức ổn định trong nhiều năm trước khi giảm mạnh vào năm 2023, sau đó phục hồi một phần.",
-    t: "Diện tích đất canh tác duy trì ổn định ở mức khoảng 4.800–4.900 km² trong bốn năm liên tiếp trước khi giảm dần xuống còn 4.100 km² vào năm 2023, sau đó phục hồi lên 4.600 km² vào năm 2024.",
+    h: "Ổn định trong nhiều năm rồi giảm mạnh vào năm 2023, sau đó phục hồi một phần.",
+    t: "Diện tích gieo trồng giữ ở mức khoảng 4.800–4.900 km² trong bốn năm liên tiếp, sau đó giảm dần xuống 4.100 km² vào năm 2023 và tăng lên 4.600 km² trở lại vào năm 2024.",
     m: "tayninh",
   },
   "Vĩnh Long": {
     v: [3.3, 3.3, 2.9, 2.9, 2.4, 2.1, 2.2],
-    h: "Vĩnh Long chịu tổn thất nặng nề nhất, mất hơn một phần ba diện tích đất canh tác vào năm 2023.",
-    t: "Vĩnh Long ghi nhận mức suy giảm mạnh nhất trong số sáu tỉnh, giảm từ 3.300 km² năm 2018 xuống còn 2.100 km² năm 2023, tương đương với mức giảm hơn một phần ba diện tích đất canh tác. Sự phục hồi năm 2024 rất nhỏ, chỉ đạt 2.200 km².",
+    h: "Giảm mạnh nhất trong các địa phương, mất hơn một phần ba diện tích gieo trồng tính đến năm 2023.",
+    t: "Tỉnh có mức giảm mạnh nhất trong sáu tỉnh, từ 3.300 km² năm 2018 xuống 2.100 km² năm 2023 - tức mất hơn một phần ba diện tích gieo trồng. Năm 2024, phục hồi nhưng không đáng kể, chỉ đạt 2.200 km².",
     m: "vinhlong",
   },
   "Cần Thơ": {
     v: [6.7, 6.7, 6.5, 6.6, 6.1, 5.5, 5.9],
     h: "Ổn định cho đến năm 2021, sau đó suy giảm và chỉ phục hồi một phần vào năm 2024.",
-    t: "Diện tích đất canh tác duy trì tương đối ổn định ở mức 6.500–6.700 km² cho đến năm 2021, sau đó giảm liên tiếp trong hai năm xuống còn 5.500 km² vào năm 2023, rồi phục hồi một phần lên 5.900 km² vào năm 2024.",
+    t: "Diện tích đất canh tác duy trì tương đối ổn định ở mức 6.500–6.700 km² cho đến năm 2021, sau đó giảm liên tiếp trong hai năm xuống còn 5.500 km² vào năm 2023. Năm 2024 tăng nhẹ trở lại lên 5.900 km².",
     m: "cantho",
   },
   "Cà Mau": {
     v: [2.2, 2.2, 2.2, 2.2, 2.1, 1.8, 2.1],
-    h: "Cà Mau có diện tích trồng trọt nhỏ nhất đã giảm xuống còn 1.800 km² vào năm 2023 và vẫn chưa phục hồi hoàn toàn.",
-    t: "Cà Mau có diện tích canh tác nhỏ nhất. Diện tích đất canh tác duy trì ổn định ở mức khoảng 2.200 km² trong suốt năm 2021, giảm xuống mức thấp nhất là 1.800 km² vào năm 2023, và chỉ phục hồi một phần lên 2.100 km² vào năm 2024 nhưng vẫn thấp hơn so với mức cơ sở năm 2018.",
+    h: "Diện tích trồng trọt giảm còn 1.800 km² vào năm 2023 và vẫn chưa phục hồi hoàn toàn.",
+    t: "Cà Mau có diện tích canh tác nhỏ nhất: Diện tích gieo trồng duy trì ở mức gần 2.200 km² đến hết năm 2021, giảm xuống mức thấp nhất là 1.800 km² vào năm 2023,. Cho dù đã phục hồi lại diện tích 2.100 km² vào năm 2024, vẫn thấp hơn mức năm 2018.",
     m: "camau",
   },
 };
@@ -567,8 +567,8 @@ showProvince(provinceNames[0]);
 const INTENSITY_STEPS = [
   [
     2018,
-    "Các tỉnh nông nghiệp trọng điểm cho thấy hiện tượng canh tác trên diện tích lớn, với màu xanh đậm gần như đồng đều.",
-    "Năm cơ sở này thể hiện các tỉnh nông nghiệp trọng điểm: An Giang, Đồng Tháp, Cần Thơ và Vĩnh Long được tô màu xanh đậm, cho thấy diện tích đất canh tác 2-3 lần/năm. Cà Mau ở phía nam có màu nhạt hơn, phản ánh cảnh quan chủ yếu là ven biển chứ không phải đất trồng trọt.",
+    "Các tỉnh lấy nông nghiệp làm chủ lực có cường độ canh tác cao, thể hiện bằng màu xanh đậm gần như đồng đều",
+    "Năm cơ sở này cho thấy các tỉnh trọng điểm về nông nghiệp, gồm An Giang, Đồng Tháp, Cần Thơ và Vĩnh Long được tô màu xanh đậm, có đất được canh tác 2–3 vụ mỗi năm. Cà Mau, ở phía nam, có màu nhạt, phản ánh vùng cảnh quan chủ yếu là ven biển, không phải đất trồng trọt.",
   ],
   [
     2019,
@@ -578,27 +578,27 @@ const INTENSITY_STEPS = [
   [
     2020,
     "Những mảng màu xanh nhạt bắt đầu xuất hiện, chủ yếu ở phía nam Cần Thơ.",
-    "Những dấu hiệu thay đổi đầu tiên bắt đầu xuất hiện, với những mảng màu xanh nhạt nhỏ, đặc biệt là ở phía nam Cần Thơ. Tuy nhỏ, nhưng bản đồ giờ đây không còn đồng nhất nữa.",
+    "Những dấu hiệu thay đổi đầu tiên xuất hiện, với các mảng xanh nhạt nhỏ, đặc biệt ở phía nam Cần Thơ. Sự thay đổi nhỏ này khiến bản đồ không còn đồng nhất.",
   ],
   [
     2021,
-    "Nhìn chung vẫn khá sôi động, nhưng sự không đồng đều của năm 2020 vẫn tiếp diễn.",
-    "Vùng châu thổ vẫn chủ yếu có màu xanh đậm, mặc dù các mảng màu được xác định vào năm 2020 vẫn còn tồn tại. Cường độ canh tác nhìn chung vẫn cao, nhưng sự phân bố không đồng đều như những năm trước.",
+    "Cường độ còn cao, nhưng tình trạng loang lổ của năm 2020 vẫn tiếp diễn.",
+    "Đồng bằng vẫn chủ yếu có màu xanh đậm, cùng với các mảng nhạt được ghi nhận từ năm 2020. Cường độ canh tác nhìn chung vẫn cao, nhưng phân bố kém đồng đều hơn những năm trước.",
   ],
   [
     2022,
     "Các mảng màu nhạt lan rộng hơn nữa ở Cần Thơ và Cà Mau.",
-    "Một sự thay đổi rõ rệt hơn đang hiện hữu. Những mảng màu nhạt lan rộng khắp phía nam Cần Thơ và xung quanh Cà Mau. An Giang và Đồng Tháp vẫn giữ được màu xanh đậm, nhưng toàn bộ bản đồ giờ đây trông lốm đốm.",
+    "Sự thay đổi thể hiện rõ rệt hơn. Các mảng nhạt lan khắp phía nam Cần Thơ và quanh Cà Mau. An Giang và Đồng Tháp vẫn giữ cường độ canh tác cao với màu xanh đậm, còn tổng thể bản đồ giờ đây trông lốm đốm.",
   ],
   [
     2023,
-    "Tình trạng phân bố không đồng đều ngày càng trầm trọng và lan rộng về phía Vĩnh Long và bờ biển.",
-    "Hiện tượng phân bố không đồng đều càng trở nên trầm trọng hơn, với nhiều xã có màu sắc nhạt dần, đặc biệt là gần Vĩnh Long và dọc bờ biển. Vẫn còn những khu vực canh tác thâm canh, cho thấy mô hình suy giảm không đồng đều.",
+    "Tình trạng phân bố không đều gia tăng và lan về phía Vĩnh Long và vùng ven biển.",
+    "Hiện tượng phân bố không đồng đều tiếp tục gia tăng. Nhiều xã chuyển màu nhạt hơn, đặc biệt ở gần Vĩnh Long và dọc bờ biển, nhưng vẫn còn những khu vực canh tác cường độ cao, cho thấy sự suy giảm diễn ra không đồng đều.",
   ],
   [
     2024,
-    "Vùng châu thổ trông có vẻ ít được canh tác thâm canh hơn so với năm 2018, mặc dù vẫn còn những khu vực canh tác mạnh.",
-    "Canh tác thâm canh và thâm canh hiện cùng tồn tại trên khắp đồng bằng. An Giang và Đồng Tháp vẫn tiếp tục canh tác thâm canh, nhưng những mảng đất bạc màu xuất hiện nhiều ở những nơi khác. So với năm 2018, nhìn chung đồng bằng ít xanh hơn hẳn.",
+    "Cường độ canh tác trên toàn đồng bằng thấp hơn thấy rõ so với năm 2018, dù vẫn còn những khu vực canh tác mạnh.",
+    "Canh tác cường độ cao và cường độ thấp giờ đây cùng tồn tại trên khắp đồng bằng. An Giang và Đồng Tháp duy trì canh tác với cường độ cao, các mảng nhạt phổ biến ở những khu vực khác. So với năm 2018, nhìn tổng thể đồng bằng xanh nhạt đi thấy rõ.",
   ],
 ];
 
@@ -1101,11 +1101,11 @@ addEventListener("keydown", (e) => {
   const VIEWS = {
     pctchg: {
       caption: "Phần trăm thay đổi trong phương pháp canh tác, 2018–2024",
-      html: `<p><span class="kick">Bản đồ này cho thấy sản lượng lúa trồng đã tăng hay giảm như thế nào so với mức của từng xã vào năm 2018. Nó giúp bạn thấy được xã nào có sự thay đổi lớn nhất so với quy mô dân số. Một xã nhỏ vẫn có thể hiển thị màu sắc đậm ngay cả khi diện tích canh tác khiêm tốn. Hầu hết các xã đều ghi nhận mức giảm khá khiêm tốn. Mức giảm mạnh nhất tập trung ở khu vực trung đông, xung quanh các nhánh sông chính, trong khi mức tăng chủ yếu ở khu vực tây bắc, với một số khu vực nhỏ hơn ở phía bắc và gần bờ biển phía nam.</span></p>`,
+      html: `<p><span class="kick">Bản đồ này cho thấy phần trăm diện tích canh tác lúa tăng hay giảm bao nhiêu so với mức năm 2018 của từng xã. Bạn sẽ thấy xã nào thay đổi nhiều nhất so với quy mô của mình. Một xã nhỏ có thể hiện màu đậm dù diện tích thay đổi không lớn. Phần lớn các xã giảm ở mức khá vừa phải. Mức giảm mạnh nhất nằm ở khu vực trung tâm phía đông, quanh các nhánh sông chính, còn mức tăng chủ yếu ở phía tây bắc, cùng một số khu vực nhỏ hơn ở phía bắc và gần bờ biển phía nam.</span></p>`,
     },
     plantareachg: {
-      caption: "Thay đổi diện tích trồng trọt và phương pháp canh tác, 2018–2024",
-      html: `<p><span class="kick">Bản đồ này thể hiện diện tích trồng lúa mà mỗi xã tăng hoặc giảm. Nó giúp bạn thấy được những thay đổi nào có tác động lớn nhất đến tổng diện tích đất trồng lúa. Nhìn chung, xu hướng tương tự, với diện tích giảm tập trung ở khu vực trung-đông và một vùng lớn diện tích tăng ở phía tây bắc. Bản đồ cũng cho thấy sự gia tăng mạnh hơn ở một vài xã phía bắc và đông nam.</span></p>`,
+      caption: "Thay đổi diện tích gieo trồng và phương pháp canh tác, 2018–2024",
+      html: `<p><span class="kick">Thay đổi diện tích gieo trồng: Bản đồ này xem xét mỗi xã tăng hay giảm bao nhiêu diện tích gieo trồng lúa. Bản đồ giúp bạn thấy những thay đổi ở đâu có ảnh hưởng lớn nhất đến tổng diện tích lúa. Xu hướng chung cũng tương tự: mức giảm tập trung ở khu vực trung tâm phía đông và một mảng tăng lớn ở phía tây bắc. Bản đồ cũng cho thấy mức tăng mạnh hơn ở một số xã phía bắc và đông nam.</span></p>`,
     },
   };
 
