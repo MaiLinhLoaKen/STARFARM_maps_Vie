@@ -120,7 +120,7 @@ const CONFIG = {
     {
       name: 'Cần Thơ',
       url: '/STARFARM_maps_Vie/WebGIS_Provinces_Data/CanTho.geojson',
-      group: 'Legend',                        
+      group: 'Chú giải',                        
       style: { fill: '#fcde5c', fillOp: 0.4, stroke: '#f2e08f', weight: 1 },
       label: 'NAME_2',
       info: { 'Thành phố': 'Cần Thơ', 'Diện tích': '6,360 km²', 'Dân số': '3,207,000' }  

@@ -136,7 +136,7 @@ const CONFIG = {
     {
       name: 'Tây Ninh',
       url: '/STARFARM_maps_Vie/WebGIS_Provinces_Data/TayNinh.geojson',
-      group: 'Legend',                         
+      group: 'Chú giải',                         
       style: { fill: '#ebaacc', fillOp: 0.4, stroke: '#ebaacc', weight: 1 },
       label: 'NAME_2',
       info: { 'Tỉnh': 'Tây Ninh', 'Diện tích': '8,536 km²', 'Dân số': '3,254,000' }

@@ -104,7 +104,7 @@ const CONFIG = {
     {
       name: 'An Giang',
       url: '/STARFARM_maps_Vie/WebGIS_Provinces_Data/AnGiang.geojson',
-      group: 'Legend',                        
+      group: 'Chú giải',                        
       style: { fill: '#f5eb1a', fillOp: 0.4, stroke: '#f5eb1a', weight: 1 },
       label: 'NAME_2',
       info: { 'Tỉnh': 'An Giang', 'Diện tích': '9,888 km²', 'Dân số': '3,679,000' }   

@@ -128,7 +128,7 @@ const CONFIG = {
     {
       name: 'Đồng Tháp',
       url: '/STARFARM_maps_Vie/WebGIS_Provinces_Data/DongThap.geojson',
-      group: 'Legend',                         
+      group: 'Chú giải',                         
       style: { fill: '#ffc412', fillOp: 0.4, stroke: '#ffc412', weight: 1 },
       label: 'NAME_2',
       info: { 'Tỉnh': 'Đồng Tháp', 'Diện tích': '5,938 km²', 'Dân số': '3,397,000' }  

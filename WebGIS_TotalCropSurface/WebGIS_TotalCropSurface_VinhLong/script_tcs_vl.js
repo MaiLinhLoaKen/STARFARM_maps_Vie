@@ -144,7 +144,7 @@ const CONFIG = {
     {
       name: 'Vĩnh Long',
       url: '/STARFARM_maps_Vie/WebGIS_Provinces_Data/VinhLong.geojson',
-      group: 'Legend',                       
+      group: 'Chú giải',                       
       style: { fill: '#bfda6e', fillOp: 0.4, stroke: '#bfda6e', weight: 1 },
       label: 'NAME_2',
       info: { 'Tỉnh': 'Vĩnh Long', 'Diện tích': '6,296 km²', 'Dân số': '3,367,000' }   

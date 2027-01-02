@@ -112,7 +112,7 @@ const CONFIG = {
     {
       name: 'Cà Mau',
       url: '/STARFARM_maps_Vie/WebGIS_Provinces_Data/CaMau.geojson',
-      group: 'Legend',                        
+      group: 'Chú giải',                        
       style: { fill: '#a9deea', fillOp: 0.4, stroke: '#a9deea', weight: 1 },
       label: 'NAME_2',
       info: { 'Tỉnh': 'Cà Mau', 'Diện tích': '7,942 km²', 'Dân số': '2,140,000' }  
